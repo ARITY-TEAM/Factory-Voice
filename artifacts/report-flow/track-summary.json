@@ -1,0 +1,53 @@
+{
+  "generatedAt": "2026-12-03T14:07:40.707Z",
+  "caseCode": "45147661",
+  "pin": "6015",
+  "formShot": {
+    "ok": true,
+    "name": "05-track-case.png"
+  },
+  "formShotFull": {
+    "ok": true,
+    "name": "05-track-case-full.png"
+  },
+  "fill": {
+    "caseCode": "45147661",
+    "pinLength": 4
+  },
+  "submitted": true,
+  "status": {
+    "state": "status",
+    "text": "REPORT STATUS\nSubmitted\nNormal priority\nCase code\n45147661\nCategory\nUnsafe working conditions\nReports filed\n1\nSubmitted\nDec 3, 2026, 9:04 AM\nLast updated\nDec 3, 2026, 9:04 AM\n\nYour report was received. A case worker will review it.\n\nThis page shows case status only. It does not display private notes or contact details.\n\nCheck another report"
+  },
+  "formShotAfter": {
+    "ok": true,
+    "name": "05-track-case.png"
+  },
+  "statusShot": {
+    "ok": true,
+    "name": "06-track-status.png"
+  },
+  "statusShotFull": {
+    "ok": true,
+    "name": "06-track-status-full.png"
+  },
+  "metrics": {
+    "viewport": {
+      "w": 390,
+      "h": 844
+    },
+    "page": {
+      "w": 390,
+      "h": 1797
+    },
+    "overflow": 0,
+    "h1": "Track your report",
+    "hasReportPage": true,
+    "card": {
+      "x": 20,
+      "y": 215,
+      "w": 350,
+      "h": 1120
+    }
+  }
+}
