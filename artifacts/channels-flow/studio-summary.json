@@ -1,0 +1,437 @@
+{
+  "generatedAt": "2026-12-03T14:37:41.661Z",
+  "clickedVm": true,
+  "desktopWeb": {
+    "overflow": 0,
+    "studio": {
+      "x": 140,
+      "y": 415,
+      "w": 1160,
+      "h": 1181
+    },
+    "main": {
+      "x": 140,
+      "y": 415,
+      "w": 820,
+      "h": 1181
+    },
+    "rail": {
+      "x": 988,
+      "y": 415,
+      "w": 312,
+      "h": 542
+    },
+    "cards": [
+      {
+        "active": true,
+        "title": "Report on this page",
+        "meta": "Web form",
+        "rect": {
+          "x": 988,
+          "y": 444,
+          "w": 312,
+          "h": 115
+        }
+      },
+      {
+        "active": false,
+        "title": "Use USSD",
+        "meta": "*712#",
+        "rect": {
+          "x": 988,
+          "y": 570,
+          "w": 312,
+          "h": 115
+        }
+      },
+      {
+        "active": false,
+        "title": "Leave a voicemail",
+        "meta": "Call",
+        "rect": {
+          "x": 988,
+          "y": 695,
+          "w": 312,
+          "h": 115
+        }
+      }
+    ],
+    "hasForm": true,
+    "hasPhone": false,
+    "railTexts": [
+      {
+        "display": "flex"
+      },
+      {
+        "display": "flex"
+      }
+    ]
+  },
+  "desktopVm": {
+    "overflow": 0,
+    "studio": {
+      "x": 140,
+      "y": 415,
+      "w": 1160,
+      "h": 1026
+    },
+    "main": {
+      "x": 140,
+      "y": 415,
+      "w": 820,
+      "h": 1026
+    },
+    "rail": {
+      "x": 988,
+      "y": 415,
+      "w": 312,
+      "h": 542
+    },
+    "cards": [
+      {
+        "active": true,
+        "title": "Leave a voicemail",
+        "meta": "Call",
+        "rect": {
+          "x": 988,
+          "y": 444,
+          "w": 312,
+          "h": 115
+        }
+      },
+      {
+        "active": false,
+        "title": "Report on this page",
+        "meta": "Web form",
+        "rect": {
+          "x": 988,
+          "y": 570,
+          "w": 312,
+          "h": 115
+        }
+      },
+      {
+        "active": false,
+        "title": "Use USSD",
+        "meta": "*712#",
+        "rect": {
+          "x": 988,
+          "y": 695,
+          "w": 312,
+          "h": 115
+        }
+      }
+    ],
+    "hasForm": false,
+    "hasPhone": true,
+    "railTexts": [
+      {
+        "display": "flex"
+      },
+      {
+        "display": "flex"
+      }
+    ]
+  },
+  "desktopUssd": {
+    "overflow": 0,
+    "studio": {
+      "x": 140,
+      "y": 381,
+      "w": 1160,
+      "h": 1025
+    },
+    "main": {
+      "x": 140,
+      "y": 381,
+      "w": 820,
+      "h": 1025
+    },
+    "rail": {
+      "x": 988,
+      "y": 381,
+      "w": 312,
+      "h": 533
+    },
+    "cards": [
+      {
+        "active": true,
+        "title": "Use USSD",
+        "meta": "*712#",
+        "rect": {
+          "x": 988,
+          "y": 408,
+          "w": 312,
+          "h": 113
+        }
+      },
+      {
+        "active": false,
+        "title": "Report on this page",
+        "meta": "Web form",
+        "rect": {
+          "x": 988,
+          "y": 531,
+          "w": 312,
+          "h": 113
+        }
+      },
+      {
+        "active": false,
+        "title": "Leave a voicemail",
+        "meta": "Call",
+        "rect": {
+          "x": 988,
+          "y": 654,
+          "w": 312,
+          "h": 113
+        }
+      }
+    ],
+    "hasForm": false,
+    "hasPhone": true,
+    "railTexts": [
+      {
+        "display": "flex"
+      },
+      {
+        "display": "flex"
+      }
+    ]
+  },
+  "mobileWeb": {
+    "overflow": 0,
+    "studio": {
+      "x": 20,
+      "y": 427,
+      "w": 350,
+      "h": 1452
+    },
+    "main": {
+      "x": 20,
+      "y": 826,
+      "w": 350,
+      "h": 1053
+    },
+    "rail": {
+      "x": 20,
+      "y": 427,
+      "w": 350,
+      "h": 381
+    },
+    "cards": [
+      {
+        "active": true,
+        "title": "Use USSD",
+        "meta": "*712#",
+        "rect": {
+          "x": 20,
+          "y": 454,
+          "w": 350,
+          "h": 111
+        }
+      },
+      {
+        "active": false,
+        "title": "Report on this page",
+        "meta": "Web form",
+        "rect": {
+          "x": 20,
+          "y": 575,
+          "w": 350,
+          "h": 111
+        }
+      },
+      {
+        "active": false,
+        "title": "Leave a voicemail",
+        "meta": "Call",
+        "rect": {
+          "x": 20,
+          "y": 697,
+          "w": 350,
+          "h": 111
+        }
+      }
+    ],
+    "hasForm": false,
+    "hasPhone": true,
+    "railTexts": [
+      {
+        "display": "none"
+      },
+      {
+        "display": "none"
+      }
+    ]
+  },
+  "mobileRail": {
+    "overflow": 0,
+    "studio": {
+      "x": 20,
+      "y": 427,
+      "w": 350,
+      "h": 1452
+    },
+    "main": {
+      "x": 20,
+      "y": 826,
+      "w": 350,
+      "h": 1053
+    },
+    "rail": {
+      "x": 20,
+      "y": 427,
+      "w": 350,
+      "h": 381
+    },
+    "cards": [
+      {
+        "active": true,
+        "title": "Use USSD",
+        "meta": "*712#",
+        "rect": {
+          "x": 20,
+          "y": 454,
+          "w": 350,
+          "h": 111
+        }
+      },
+      {
+        "active": false,
+        "title": "Report on this page",
+        "meta": "Web form",
+        "rect": {
+          "x": 20,
+          "y": 575,
+          "w": 350,
+          "h": 111
+        }
+      },
+      {
+        "active": false,
+        "title": "Leave a voicemail",
+        "meta": "Call",
+        "rect": {
+          "x": 20,
+          "y": 697,
+          "w": 350,
+          "h": 111
+        }
+      }
+    ],
+    "hasForm": false,
+    "hasPhone": true,
+    "railTexts": [
+      {
+        "display": "none"
+      },
+      {
+        "display": "none"
+      }
+    ]
+  },
+  "mobileVm": {
+    "overflow": 0,
+    "studio": {
+      "x": 20,
+      "y": 427,
+      "w": 350,
+      "h": 1398
+    },
+    "main": {
+      "x": 20,
+      "y": 826,
+      "w": 350,
+      "h": 999
+    },
+    "rail": {
+      "x": 20,
+      "y": 427,
+      "w": 350,
+      "h": 381
+    },
+    "cards": [
+      {
+        "active": true,
+        "title": "Leave a voicemail",
+        "meta": "Call",
+        "rect": {
+          "x": 20,
+          "y": 454,
+          "w": 350,
+          "h": 111
+        }
+      },
+      {
+        "active": false,
+        "title": "Report on this page",
+        "meta": "Web form",
+        "rect": {
+          "x": 20,
+          "y": 575,
+          "w": 350,
+          "h": 111
+        }
+      },
+      {
+        "active": false,
+        "title": "Use USSD",
+        "meta": "*712#",
+        "rect": {
+          "x": 20,
+          "y": 697,
+          "w": 350,
+          "h": 111
+        }
+      }
+    ],
+    "hasForm": false,
+    "hasPhone": true,
+    "railTexts": [
+      {
+        "display": "none"
+      },
+      {
+        "display": "none"
+      }
+    ]
+  },
+  "screenshots": [
+    {
+      "name": "studio-desktop-01-web.png",
+      "ok": true,
+      "file": "C:\\Users\\HP\\Desktop\\ARITY\\TISMA\\artifacts\\channels-flow\\studio-desktop-01-web.png"
+    },
+    {
+      "name": "studio-desktop-01-web-full.png",
+      "ok": true,
+      "file": "C:\\Users\\HP\\Desktop\\ARITY\\TISMA\\artifacts\\channels-flow\\studio-desktop-01-web-full.png"
+    },
+    {
+      "name": "studio-desktop-02-voicemail.png",
+      "ok": true,
+      "file": "C:\\Users\\HP\\Desktop\\ARITY\\TISMA\\artifacts\\channels-flow\\studio-desktop-02-voicemail.png"
+    },
+    {
+      "name": "studio-desktop-03-ussd.png",
+      "ok": true,
+      "file": "C:\\Users\\HP\\Desktop\\ARITY\\TISMA\\artifacts\\channels-flow\\studio-desktop-03-ussd.png"
+    },
+    {
+      "name": "studio-mobile-01-web.png",
+      "ok": true,
+      "file": "C:\\Users\\HP\\Desktop\\ARITY\\TISMA\\artifacts\\channels-flow\\studio-mobile-01-web.png"
+    },
+    {
+      "name": "studio-mobile-02-rail.png",
+      "ok": true,
+      "file": "C:\\Users\\HP\\Desktop\\ARITY\\TISMA\\artifacts\\channels-flow\\studio-mobile-02-rail.png"
+    },
+    {
+      "name": "studio-mobile-03-voicemail.png",
+      "ok": true,
+      "file": "C:\\Users\\HP\\Desktop\\ARITY\\TISMA\\artifacts\\channels-flow\\studio-mobile-03-voicemail.png"
+    }
+  ]
+}
