@@ -1,0 +1,396 @@
+{
+  "generatedAt": "2026-12-03T14:44:05.528Z",
+  "data": {
+    "desktopStep1": {
+      "scrollY": 0,
+      "docHeight": 1261,
+      "overflow": 0,
+      "studio": {
+        "x": 140,
+        "y": 415,
+        "w": 1160,
+        "h": 720
+      },
+      "main": {
+        "x": 140,
+        "y": 415,
+        "w": 820,
+        "h": 720
+      },
+      "rail": {
+        "x": 988,
+        "y": 415,
+        "w": 312,
+        "h": 542
+      },
+      "cards": [
+        {
+          "active": true,
+          "title": "Report on this page",
+          "y": 444
+        },
+        {
+          "active": false,
+          "title": "Use USSD",
+          "y": 570
+        },
+        {
+          "active": false,
+          "title": "Leave a voicemail",
+          "y": 695
+        }
+      ],
+      "wizardStep": "Category",
+      "categoryCards": 6,
+      "hasForm": true,
+      "hasPhone": false,
+      "cardOverflow": 0
+    },
+    "desktopStep2": {
+      "scrollY": 0,
+      "docHeight": 1261,
+      "overflow": 0,
+      "studio": {
+        "x": 140,
+        "y": 415,
+        "w": 1160,
+        "h": 720
+      },
+      "main": {
+        "x": 140,
+        "y": 415,
+        "w": 820,
+        "h": 720
+      },
+      "rail": {
+        "x": 988,
+        "y": 415,
+        "w": 312,
+        "h": 542
+      },
+      "cards": [
+        {
+          "active": true,
+          "title": "Report on this page",
+          "y": 444
+        },
+        {
+          "active": false,
+          "title": "Use USSD",
+          "y": 570
+        },
+        {
+          "active": false,
+          "title": "Leave a voicemail",
+          "y": 695
+        }
+      ],
+      "wizardStep": "Safety",
+      "categoryCards": 0,
+      "hasForm": true,
+      "hasPhone": false,
+      "cardOverflow": 0
+    },
+    "desktopStep3": {
+      "scrollY": 0,
+      "docHeight": 1227,
+      "overflow": 0,
+      "studio": {
+        "x": 140,
+        "y": 381,
+        "w": 1160,
+        "h": 720
+      },
+      "main": {
+        "x": 140,
+        "y": 381,
+        "w": 820,
+        "h": 720
+      },
+      "rail": {
+        "x": 988,
+        "y": 381,
+        "w": 312,
+        "h": 533
+      },
+      "cards": [
+        {
+          "active": true,
+          "title": "Report on this page",
+          "y": 408
+        },
+        {
+          "active": false,
+          "title": "Use USSD",
+          "y": 531
+        },
+        {
+          "active": false,
+          "title": "Leave a voicemail",
+          "y": 654
+        }
+      ],
+      "wizardStep": "Privacy",
+      "categoryCards": 0,
+      "hasForm": true,
+      "hasPhone": false,
+      "cardOverflow": 0
+    },
+    "desktopStep4": {
+      "scrollY": 0,
+      "docHeight": 1344,
+      "overflow": 0,
+      "studio": {
+        "x": 140,
+        "y": 381,
+        "w": 1160,
+        "h": 837
+      },
+      "main": {
+        "x": 140,
+        "y": 381,
+        "w": 820,
+        "h": 837
+      },
+      "rail": {
+        "x": 988,
+        "y": 381,
+        "w": 312,
+        "h": 533
+      },
+      "cards": [
+        {
+          "active": true,
+          "title": "Report on this page",
+          "y": 408
+        },
+        {
+          "active": false,
+          "title": "Use USSD",
+          "y": 531
+        },
+        {
+          "active": false,
+          "title": "Leave a voicemail",
+          "y": 654
+        }
+      ],
+      "wizardStep": "Details",
+      "categoryCards": 0,
+      "hasForm": true,
+      "hasPhone": false,
+      "cardOverflow": 0
+    },
+    "desktopChannelSwitch": {
+      "beforeY": 0,
+      "afterVmY": 0,
+      "afterUssdY": 0,
+      "railOrderVm": [
+        "Report on this page",
+        "Use USSD",
+        "Leave a voicemail"
+      ],
+      "railOrderUssd": [
+        "Report on this page",
+        "Use USSD",
+        "Leave a voicemail"
+      ],
+      "railCardYsVm": [
+        408,
+        531,
+        654
+      ],
+      "railCardYsUssd": [
+        408,
+        531,
+        654
+      ],
+      "mainHeightVm": 1025,
+      "mainHeightUssd": 1025,
+      "hasFormVm": false,
+      "hasPhoneUssd": true
+    },
+    "mobileStep1": {
+      "scrollY": 0,
+      "docHeight": 1971,
+      "overflow": 0,
+      "studio": {
+        "x": 20,
+        "y": 427,
+        "w": 350,
+        "h": 1452
+      },
+      "main": {
+        "x": 20,
+        "y": 826,
+        "w": 350,
+        "h": 1053
+      },
+      "rail": {
+        "x": 20,
+        "y": 427,
+        "w": 350,
+        "h": 381
+      },
+      "cards": [
+        {
+          "active": false,
+          "title": "Report on this page",
+          "y": 454
+        },
+        {
+          "active": true,
+          "title": "Use USSD",
+          "y": 575
+        },
+        {
+          "active": false,
+          "title": "Leave a voicemail",
+          "y": 697
+        }
+      ],
+      "wizardStep": null,
+      "categoryCards": 0,
+      "hasForm": false,
+      "hasPhone": true,
+      "cardOverflow": 0
+    },
+    "mobileStep2": {
+      "scrollY": 0,
+      "docHeight": 1971,
+      "overflow": 0,
+      "studio": {
+        "x": 20,
+        "y": 427,
+        "w": 350,
+        "h": 1452
+      },
+      "main": {
+        "x": 20,
+        "y": 826,
+        "w": 350,
+        "h": 1053
+      },
+      "rail": {
+        "x": 20,
+        "y": 427,
+        "w": 350,
+        "h": 381
+      },
+      "cards": [
+        {
+          "active": false,
+          "title": "Report on this page",
+          "y": 454
+        },
+        {
+          "active": true,
+          "title": "Use USSD",
+          "y": 575
+        },
+        {
+          "active": false,
+          "title": "Leave a voicemail",
+          "y": 697
+        }
+      ],
+      "wizardStep": null,
+      "categoryCards": 0,
+      "hasForm": false,
+      "hasPhone": true,
+      "cardOverflow": 0
+    },
+    "mobileVm": {
+      "scrollY": 0,
+      "docHeight": 1917,
+      "overflow": 0,
+      "studio": {
+        "x": 20,
+        "y": 427,
+        "w": 350,
+        "h": 1398
+      },
+      "main": {
+        "x": 20,
+        "y": 826,
+        "w": 350,
+        "h": 999
+      },
+      "rail": {
+        "x": 20,
+        "y": 427,
+        "w": 350,
+        "h": 381
+      },
+      "cards": [
+        {
+          "active": false,
+          "title": "Report on this page",
+          "y": 454
+        },
+        {
+          "active": false,
+          "title": "Use USSD",
+          "y": 575
+        },
+        {
+          "active": true,
+          "title": "Leave a voicemail",
+          "y": 697
+        }
+      ],
+      "wizardStep": null,
+      "categoryCards": 0,
+      "hasForm": false,
+      "hasPhone": true,
+      "cardOverflow": 0
+    }
+  },
+  "shots": [
+    {
+      "name": "wizard-desktop-01-step1.png",
+      "ok": true,
+      "file": "C:\\Users\\HP\\Desktop\\ARITY\\TISMA\\artifacts\\wizard-flow\\wizard-desktop-01-step1.png"
+    },
+    {
+      "name": "wizard-desktop-02-step2.png",
+      "ok": true,
+      "file": "C:\\Users\\HP\\Desktop\\ARITY\\TISMA\\artifacts\\wizard-flow\\wizard-desktop-02-step2.png"
+    },
+    {
+      "name": "wizard-desktop-03-step3.png",
+      "ok": true,
+      "file": "C:\\Users\\HP\\Desktop\\ARITY\\TISMA\\artifacts\\wizard-flow\\wizard-desktop-03-step3.png"
+    },
+    {
+      "name": "wizard-desktop-04-step4.png",
+      "ok": true,
+      "file": "C:\\Users\\HP\\Desktop\\ARITY\\TISMA\\artifacts\\wizard-flow\\wizard-desktop-04-step4.png"
+    },
+    {
+      "name": "wizard-desktop-05-voicemail.png",
+      "ok": true,
+      "file": "C:\\Users\\HP\\Desktop\\ARITY\\TISMA\\artifacts\\wizard-flow\\wizard-desktop-05-voicemail.png"
+    },
+    {
+      "name": "wizard-desktop-06-ussd.png",
+      "ok": true,
+      "file": "C:\\Users\\HP\\Desktop\\ARITY\\TISMA\\artifacts\\wizard-flow\\wizard-desktop-06-ussd.png"
+    },
+    {
+      "name": "wizard-mobile-01-step1.png",
+      "ok": true,
+      "file": "C:\\Users\\HP\\Desktop\\ARITY\\TISMA\\artifacts\\wizard-flow\\wizard-mobile-01-step1.png"
+    },
+    {
+      "name": "wizard-mobile-02-step2.png",
+      "ok": true,
+      "file": "C:\\Users\\HP\\Desktop\\ARITY\\TISMA\\artifacts\\wizard-flow\\wizard-mobile-02-step2.png"
+    },
+    {
+      "name": "wizard-mobile-03-voicemail.png",
+      "ok": true,
+      "file": "C:\\Users\\HP\\Desktop\\ARITY\\TISMA\\artifacts\\wizard-flow\\wizard-mobile-03-voicemail.png"
+    }
+  ]
+}
