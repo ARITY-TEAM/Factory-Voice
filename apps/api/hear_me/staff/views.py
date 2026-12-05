@@ -1,16 +1,23 @@
 import hashlib
 import secrets
 import uuid
+from datetime import timedelta
 
+from django.contrib.auth import get_user_model
+from django.db import transaction
 from django.db.models import Q
+from django.utils import timezone
 from rest_framework import status
 from rest_framework.permissions import AllowAny, BasePermission
 from rest_framework.response import Response
 from rest_framework.throttling import AnonRateThrottle
 from rest_framework.views import APIView
 
-from .models import AdministrativeAudit, StaffApplication
-from .serializers import StaffApplicationSubmitSerializer
+from .models import AdministrativeAudit, StaffApplication, StaffProfile
+from .serializers import (
+    StaffApplicationDecisionSerializer,
+    StaffApplicationSubmitSerializer,
+)
 
 
 def token_hash(token):
@@ -166,4 +173,196 @@ class StaffApplicationDetailView(APIView):
                 "decision_at": item.decision_at,
             }
         )
+
+
+class StaffApplicationApproveView(APIView):
+    permission_classes = [IsSuperuser]
+
+    def post(self, request, reference):
+        serializer = StaffApplicationDecisionSerializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        with transaction.atomic():
+            application = (
+                StaffApplication.objects.select_for_update()
+                .filter(reference=reference)
+                .first()
+            )
+            if not application:
+                return Response({"error": "not_found"}, status=status.HTTP_404_NOT_FOUND)
+            if application.status == StaffApplication.Status.APPROVED:
+                if application.provisioned_user and not application.provisioned_user.is_active:
+                    activation_token = secrets.token_urlsafe(32)
+                    application.activation_token_hash = token_hash(activation_token)
+                    application.activation_expires_at = timezone.now() + timedelta(hours=24)
+                    application.save(
+                        update_fields=["activation_token_hash", "activation_expires_at"]
+                    )
+                    AdministrativeAudit.objects.create(
+                        action="activation_link_regenerated",
+                        actor=request.user,
+                        target_type="staff_application",
+                        target_id=application.reference,
+                        detail={"provisioned_user": application.provisioned_user.username},
+                    )
+                    return Response(
+                        {
+                            "reference": application.reference,
+                            "status": application.status,
+                            "already_approved": True,
+                            "activation_token": activation_token,
+                            "activation_expires_at": application.activation_expires_at,
+                        }
+                    )
+                return Response(
+                    {
+                        "reference": application.reference,
+                        "status": application.status,
+                        "already_approved": True,
+                    }
+                )
+            if application.status == StaffApplication.Status.DENIED:
+                return Response(
+                    {"error": "denied_application_cannot_be_approved"},
+                    status=status.HTTP_409_CONFLICT,
+                )
+
+            if application.provisioned_user:
+                user = application.provisioned_user
+            else:
+                User = get_user_model()
+                base = application.official_email.split("@")[0].lower()
+                base = "".join(char for char in base if char.isalnum() or char in "._-")
+                username = base or f"staff-{application.reference.lower()}"
+                unique_username = username
+                suffix = 1
+                while User.objects.filter(username=unique_username).exists():
+                    unique_username = f"{username}-{suffix}"
+                    suffix += 1
+                user = User.objects.create(
+                    username=unique_username,
+                    email=application.official_email,
+                    first_name=application.full_name[:150],
+                    is_active=False,
+                    is_staff=True,
+                    is_superuser=False,
+                )
+                user.set_unusable_password()
+                user.save(update_fields=["password"])
+                StaffProfile.objects.create(
+                    user=user,
+                    role=application.requested_role,
+                    application=application,
+                )
+
+            activation_token = secrets.token_urlsafe(32)
+            application.status = StaffApplication.Status.APPROVED
+            application.decided_by = request.user
+            application.decision_at = timezone.now()
+            application.provisioned_user = user
+            application.activation_token_hash = token_hash(activation_token)
+            application.activation_expires_at = timezone.now() + timedelta(hours=24)
+            application.save()
+            AdministrativeAudit.objects.create(
+                action="application_approved",
+                actor=request.user,
+                target_type="staff_application",
+                target_id=application.reference,
+                detail={"provisioned_user": user.username},
+            )
+        return Response(
+            {
+                "reference": application.reference,
+                "status": application.status,
+                "username": user.username,
+                "activation_token": activation_token,
+                "activation_expires_at": application.activation_expires_at,
+            }
+        )
+
+
+class StaffApplicationDenyView(APIView):
+    permission_classes = [IsSuperuser]
+
+    def post(self, request, reference):
+        serializer = StaffApplicationDecisionSerializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        application = StaffApplication.objects.filter(reference=reference).first()
+        if not application:
+            return Response({"error": "not_found"}, status=status.HTTP_404_NOT_FOUND)
+        if application.status == StaffApplication.Status.DENIED:
+            return Response(
+                {"reference": application.reference, "status": application.status, "already_denied": True}
+            )
+        if application.status == StaffApplication.Status.APPROVED:
+            return Response(
+                {"error": "approved_application_cannot_be_denied"},
+                status=status.HTTP_409_CONFLICT,
+            )
+        application.status = StaffApplication.Status.DENIED
+        application.internal_note = serializer.validated_data.get("internal_reason", "")
+        application.decided_by = request.user
+        application.decision_at = timezone.now()
+        application.save()
+        AdministrativeAudit.objects.create(
+            action="application_denied",
+            actor=request.user,
+            target_type="staff_application",
+            target_id=application.reference,
+            detail={},
+        )
+        return Response(
+            {"reference": application.reference, "status": application.status}
+        )
+
+
+class StaffActivationView(APIView):
+    authentication_classes = []
+    permission_classes = [AllowAny]
+    throttle_classes = [ApplicationStatusThrottle]
+
+    def post(self, request):
+        reference = str(request.data.get("reference", "")).strip().upper()
+        token = str(request.data.get("activation_token", "")).strip()
+        password = str(request.data.get("password", ""))
+        with transaction.atomic():
+            application = (
+                StaffApplication.objects.select_for_update()
+                .filter(reference=reference)
+                .first()
+            )
+            if (
+                not application
+                or application.status != StaffApplication.Status.APPROVED
+                or not application.provisioned_user
+                or not application.activation_token_hash
+                or not application.activation_expires_at
+                or application.activation_expires_at < timezone.now()
+                or not secrets.compare_digest(
+                    application.activation_token_hash, token_hash(token)
+                )
+            ):
+                return Response(
+                    {"error": "invalid_activation"},
+                    status=status.HTTP_400_BAD_REQUEST,
+                )
+            if len(password) < 10:
+                return Response(
+                    {"error": "password_too_short"},
+                    status=status.HTTP_400_BAD_REQUEST,
+                )
+            user = application.provisioned_user
+            user.set_password(password)
+            user.is_active = True
+            user.save(update_fields=["password", "is_active"])
+            application.activation_token_hash = ""
+            application.activation_expires_at = None
+            application.save(update_fields=["activation_token_hash", "activation_expires_at"])
+            AdministrativeAudit.objects.create(
+                action="staff_account_activated",
+                actor=user,
+                target_type="staff_account",
+                target_id=str(user.id),
+                detail={"username": user.username},
+            )
+        return Response({"ok": True, "username": user.username})
 
