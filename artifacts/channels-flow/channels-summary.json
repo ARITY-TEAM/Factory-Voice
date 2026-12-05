@@ -1,0 +1,312 @@
+{
+  "generatedAt": "2026-12-03T14:19:05.802Z",
+  "desktop": {
+    "viewport": {
+      "w": 1440,
+      "h": 1000
+    },
+    "overflow": 0,
+    "chooser": {
+      "x": 140,
+      "y": 415,
+      "w": 1160,
+      "h": 159
+    },
+    "cards": [
+      {
+        "active": true,
+        "text": "Report on this page | Use the private web form. Best if you want to add more detail. | Web form"
+      },
+      {
+        "active": false,
+        "text": "Use USSD | Dial *712# on any basic phone. No data or airtime needed. | *712#"
+      },
+      {
+        "active": false,
+        "text": "Leave a voicemail | Call the private voicemail line and record a message. | Call"
+      }
+    ],
+    "activeChannel": "Report on this page",
+    "hasReportForm": true
+  },
+  "ussdIdle": {
+    "activeChannel": "Use USSD",
+    "stage": {
+      "x": 181,
+      "y": 81,
+      "w": 718,
+      "h": 839
+    },
+    "device": {
+      "x": 375,
+      "y": 109,
+      "w": 330,
+      "h": 756
+    },
+    "screen": {
+      "x": 386,
+      "y": 120,
+      "w": 308,
+      "h": 470
+    },
+    "keypad": {
+      "x": 386,
+      "y": 590,
+      "w": 308,
+      "h": 264
+    },
+    "dialNumber": "*712#",
+    "keys": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "*",
+      "0",
+      "#"
+    ],
+    "overflow": 0
+  },
+  "chainLog": [
+    {
+      "step": "welcome",
+      "reply": "Welcome to Factory Voice\n1 English\n2 አማርኛ",
+      "options": [
+        "1English",
+        "2አማርኛ"
+      ]
+    },
+    {
+      "step": "1",
+      "clicked": true,
+      "reply": "Factory Voice\n1 Report a problem\n2 Check a case\n0 Exit",
+      "options": [
+        "1Report a problem",
+        "2Check a case",
+        "0Exit"
+      ],
+      "chain": "1",
+      "result": null,
+      "ended": false
+    },
+    {
+      "step": "1",
+      "clicked": true,
+      "reply": "What happened?\n1 Sexual harassment\n2 Verbal harassment\n3 Threats\n4 Unfair treatment\n5 Unsafe working conditions\n0 Exit",
+      "options": [
+        "1Sexual harassment",
+        "2Verbal harassment",
+        "3Threats",
+        "4Unfair treatment",
+        "5Unsafe working conditions",
+        "0Exit"
+      ],
+      "chain": "1 · 1",
+      "result": null,
+      "ended": false
+    },
+    {
+      "step": "5",
+      "clicked": true,
+      "reply": "Is anyone in immediate danger?\n1 Yes\n2 No\n0 Exit",
+      "options": [
+        "1Yes",
+        "2No",
+        "0Exit"
+      ],
+      "chain": "1 · 1 · 5",
+      "result": null,
+      "ended": false
+    },
+    {
+      "step": "2",
+      "clicked": true,
+      "reply": "Your identity\n1 Stay anonymous\n2 Confidential follow-up\n0 Exit",
+      "options": [
+        "1Stay anonymous",
+        "2Confidential follow-up",
+        "0Exit"
+      ],
+      "chain": "1 · 1 · 5 · 2",
+      "result": null,
+      "ended": false
+    },
+    {
+      "step": "1",
+      "clicked": true,
+      "reply": "Thank you. Case code: 18957131\nPIN: 4279\nKeep this private.",
+      "options": [],
+      "chain": "1 · 1 · 5 · 2 · 1",
+      "result": "18957131",
+      "ended": true
+    }
+  ],
+  "ussdResult": {
+    "resultText": "CASE CODE\n18957131\nPIN\n4279\nTrack case\nOpen receipt",
+    "caseCode": "18957131",
+    "pin": "4279",
+    "fullScreen": "Factory Voice\n1 · 1 · 5 · 2 · 1\nThank you. Case code: 18957131\nPIN: 4279\nKeep this private.\nCASE CODE\n18957131\nPIN\n4279\nTrack case\nOpen receipt\nNew USSD session"
+  },
+  "vmIdle": {
+    "activeChannel": "Leave a voicemail",
+    "dialNumber": "0800 712 712",
+    "hint": "Call the private voicemail line and leave a message. No account or data needed.",
+    "tollfree": "Toll-free · available 24/7",
+    "overflow": 0
+  },
+  "vmGreeting": {
+    "title": "You have reached us.",
+    "choices": [
+      "1 English",
+      "2 አማርኛ"
+    ]
+  },
+  "vmMessage": {
+    "title": "Leave a message after the tone.",
+    "hasRecord": true,
+    "typeToggle": "Type the message instead"
+  },
+  "vmCategory": {
+    "title": "What is your message about?",
+    "choices": [
+      "1Sexual harassment",
+      "2Verbal harassment",
+      "3Threats",
+      "4Unfair treatment",
+      "5Unsafe working conditions",
+      "6Other"
+    ],
+    "overflow": 0
+  },
+  "mobileTop": {
+    "viewport": {
+      "w": 390,
+      "h": 844
+    },
+    "overflow": 0,
+    "chooser": {
+      "x": 20,
+      "y": 427,
+      "w": 350,
+      "h": 487
+    },
+    "cards": [
+      {
+        "x": 20,
+        "y": 557,
+        "w": 107,
+        "h": 357
+      },
+      {
+        "x": 20,
+        "y": 557,
+        "w": 107,
+        "h": 357
+      },
+      {
+        "x": 20,
+        "y": 557,
+        "w": 107,
+        "h": 357
+      }
+    ]
+  },
+  "mobilePhone": {
+    "overflow": 0,
+    "device": {
+      "x": 55,
+      "y": 44,
+      "w": 280,
+      "h": 756
+    },
+    "screen": {
+      "x": 66,
+      "y": 55,
+      "w": 258,
+      "h": 470
+    },
+    "keypad": {
+      "x": 66,
+      "y": 525,
+      "w": 258,
+      "h": 264
+    }
+  },
+  "screenshots": [
+    {
+      "name": "desktop-01-channel-chooser.png",
+      "ok": true,
+      "file": "C:\\Users\\HP\\Desktop\\ARITY\\TISMA\\artifacts\\channels-flow\\desktop-01-channel-chooser.png"
+    },
+    {
+      "name": "desktop-02-ussd-idle.png",
+      "ok": true,
+      "file": "C:\\Users\\HP\\Desktop\\ARITY\\TISMA\\artifacts\\channels-flow\\desktop-02-ussd-idle.png"
+    },
+    {
+      "name": "desktop-03-ussd-language.png",
+      "ok": true,
+      "file": "C:\\Users\\HP\\Desktop\\ARITY\\TISMA\\artifacts\\channels-flow\\desktop-03-ussd-language.png"
+    },
+    {
+      "name": "desktop-04-ussd-main-menu.png",
+      "ok": true,
+      "file": "C:\\Users\\HP\\Desktop\\ARITY\\TISMA\\artifacts\\channels-flow\\desktop-04-ussd-main-menu.png"
+    },
+    {
+      "name": "desktop-05-ussd-receipt.png",
+      "ok": true,
+      "file": "C:\\Users\\HP\\Desktop\\ARITY\\TISMA\\artifacts\\channels-flow\\desktop-05-ussd-receipt.png"
+    },
+    {
+      "name": "desktop-06-voicemail-idle.png",
+      "ok": true,
+      "file": "C:\\Users\\HP\\Desktop\\ARITY\\TISMA\\artifacts\\channels-flow\\desktop-06-voicemail-idle.png"
+    },
+    {
+      "name": "desktop-07-voicemail-greeting.png",
+      "ok": true,
+      "file": "C:\\Users\\HP\\Desktop\\ARITY\\TISMA\\artifacts\\channels-flow\\desktop-07-voicemail-greeting.png"
+    },
+    {
+      "name": "desktop-08-voicemail-message.png",
+      "ok": true,
+      "file": "C:\\Users\\HP\\Desktop\\ARITY\\TISMA\\artifacts\\channels-flow\\desktop-08-voicemail-message.png"
+    },
+    {
+      "name": "desktop-09-voicemail-category.png",
+      "ok": true,
+      "file": "C:\\Users\\HP\\Desktop\\ARITY\\TISMA\\artifacts\\channels-flow\\desktop-09-voicemail-category.png"
+    },
+    {
+      "name": "mobile-01-channel-chooser.png",
+      "ok": true,
+      "file": "C:\\Users\\HP\\Desktop\\ARITY\\TISMA\\artifacts\\channels-flow\\mobile-01-channel-chooser.png"
+    },
+    {
+      "name": "mobile-02-channel-chooser-cards.png",
+      "ok": true,
+      "file": "C:\\Users\\HP\\Desktop\\ARITY\\TISMA\\artifacts\\channels-flow\\mobile-02-channel-chooser-cards.png"
+    },
+    {
+      "name": "mobile-03-ussd-phone.png",
+      "ok": true,
+      "file": "C:\\Users\\HP\\Desktop\\ARITY\\TISMA\\artifacts\\channels-flow\\mobile-03-ussd-phone.png"
+    },
+    {
+      "name": "mobile-04-ussd-language.png",
+      "ok": true,
+      "file": "C:\\Users\\HP\\Desktop\\ARITY\\TISMA\\artifacts\\channels-flow\\mobile-04-ussd-language.png"
+    },
+    {
+      "name": "mobile-05-voicemail-idle.png",
+      "ok": true,
+      "file": "C:\\Users\\HP\\Desktop\\ARITY\\TISMA\\artifacts\\channels-flow\\mobile-05-voicemail-idle.png"
+    }
+  ]
+}

@@ -1,0 +1,228 @@
+{
+  "viewport": {
+    "w": 1440,
+    "h": 1000
+  },
+  "page": {
+    "w": 1440,
+    "h": 2184
+  },
+  "overflow": 0,
+  "boxes": {
+    "hero": {
+      "x": 140,
+      "y": 48,
+      "w": 820,
+      "h": 293
+    },
+    "h1": {
+      "x": 140,
+      "y": 83,
+      "w": 605,
+      "h": 119
+    },
+    "h1Styles": {
+      "fontSize": "57.6px",
+      "lineHeight": "59.328px",
+      "color": "rgb(53, 24, 121)",
+      "fontFamily": "Fraunces, Georgia, serif"
+    },
+    "lede": {
+      "x": 140,
+      "y": 217,
+      "w": 820,
+      "h": 66
+    },
+    "ledeStyles": {
+      "fontSize": "19.52px",
+      "lineHeight": "32.7936px",
+      "color": "rgb(91, 85, 112)",
+      "fontFamily": "\"Plus Jakarta Sans\", \"Segoe UI\", Arial, sans-serif"
+    },
+    "card": {
+      "x": 140,
+      "y": 381,
+      "w": 800,
+      "h": 1155
+    },
+    "aside": {
+      "x": 964,
+      "y": 381,
+      "w": 336,
+      "h": 718
+    },
+    "category": {
+      "x": 181,
+      "y": 549,
+      "w": 718,
+      "h": 52
+    },
+    "dangerGroup": {
+      "x": 181,
+      "y": 623,
+      "w": 718,
+      "h": 188
+    },
+    "description": {
+      "x": 182,
+      "y": 1082,
+      "w": 716,
+      "h": 132
+    },
+    "submit": {
+      "x": 181,
+      "y": 1439,
+      "w": 177,
+      "h": 56
+    },
+    "ussd": {
+      "x": 140,
+      "y": 1564,
+      "w": 1160,
+      "h": 495
+    }
+  },
+  "overflowItems": [],
+  "smallText": [
+    {
+      "tag": "small",
+      "cls": "",
+      "text": "HEAR ME",
+      "fontSize": "12px",
+      "color": "rgb(0, 0, 0)"
+    },
+    {
+      "tag": "p",
+      "cls": "report-eyebrow",
+      "text": "Private reporting",
+      "fontSize": "12px",
+      "color": "rgb(98, 54, 201)"
+    },
+    {
+      "tag": "span",
+      "cls": "required-mark",
+      "text": "Required",
+      "fontSize": "10.5px",
+      "color": "rgb(154, 52, 18)"
+    },
+    {
+      "tag": "p",
+      "cls": "field-help",
+      "text": "This helps staff prioritize the report. This site ",
+      "fontSize": "13.5px",
+      "color": "rgb(91, 85, 112)"
+    },
+    {
+      "tag": "p",
+      "cls": "field-help",
+      "text": "Confidential follow-up is optional. Contact detail",
+      "fontSize": "13.5px",
+      "color": "rgb(91, 85, 112)"
+    },
+    {
+      "tag": "p",
+      "cls": "note",
+      "text": "Avoid names or details you do not want stored. You",
+      "fontSize": "13.5px",
+      "color": "rgb(91, 85, 112)"
+    },
+    {
+      "tag": "p",
+      "cls": "report-submit-note",
+      "text": "No account needed. You stay in control of your det",
+      "fontSize": "13.5px",
+      "color": "rgb(91, 85, 112)"
+    },
+    {
+      "tag": "span",
+      "cls": "",
+      "text": "1",
+      "fontSize": "13px",
+      "color": "rgb(98, 54, 201)"
+    },
+    {
+      "tag": "p",
+      "cls": "",
+      "text": "Choose a category and tell us whether anyone is in",
+      "fontSize": "13.5px",
+      "color": "rgb(91, 85, 112)"
+    },
+    {
+      "tag": "span",
+      "cls": "",
+      "text": "2",
+      "fontSize": "13px",
+      "color": "rgb(98, 54, 201)"
+    },
+    {
+      "tag": "p",
+      "cls": "",
+      "text": "We show a case code and PIN once. Save them somewh",
+      "fontSize": "13.5px",
+      "color": "rgb(91, 85, 112)"
+    },
+    {
+      "tag": "span",
+      "cls": "",
+      "text": "3",
+      "fontSize": "13px",
+      "color": "rgb(98, 54, 201)"
+    },
+    {
+      "tag": "p",
+      "cls": "",
+      "text": "Use your code and PIN to check updates without mak",
+      "fontSize": "13.5px",
+      "color": "rgb(91, 85, 112)"
+    },
+    {
+      "tag": "span",
+      "cls": "",
+      "text": "Factory Voice",
+      "fontSize": "12px",
+      "color": "rgba(255, 255, 255, 0.74)"
+    },
+    {
+      "tag": "span",
+      "cls": "ussd-chain",
+      "text": "*712#",
+      "fontSize": "12px",
+      "color": "rgb(216, 197, 255)"
+    },
+    {
+      "tag": "pre",
+      "cls": "ussd-reply",
+      "text": "Welcome to Factory Voice\n1 English\n2 አማርኛ",
+      "fontSize": "13.5px",
+      "color": "rgb(255, 255, 255)"
+    },
+    {
+      "tag": "span",
+      "cls": "ussd-option-key",
+      "text": "1",
+      "fontSize": "12px",
+      "color": "rgb(98, 54, 201)"
+    },
+    {
+      "tag": "span",
+      "cls": "ussd-option-key",
+      "text": "2",
+      "fontSize": "12px",
+      "color": "rgb(98, 54, 201)"
+    },
+    {
+      "tag": "button",
+      "cls": "button button--secondary button--small",
+      "text": "Send",
+      "fontSize": "13px",
+      "color": "rgb(32, 26, 53)"
+    },
+    {
+      "tag": "button",
+      "cls": "button button--text button--small",
+      "text": "Restart session",
+      "fontSize": "13px",
+      "color": "rgb(98, 54, 201)"
+    }
+  ]
+}
