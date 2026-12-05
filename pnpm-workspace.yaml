@@ -1,0 +1,8 @@
+packages:
+  - "apps/web"
+  - "packages/shared"
+
+onlyBuiltDependencies:
+  - esbuild
+allowBuilds:
+  esbuild: true
