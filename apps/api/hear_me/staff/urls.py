@@ -1,6 +1,9 @@
 from django.urls import path
 
 from .views import (
+    AdministrativeAuditView,
+    StaffAccountListView,
+    StaffAccountUpdateView,
     StaffActivationView,
     StaffApplicationApproveView,
     StaffApplicationDetailView,
@@ -18,4 +21,7 @@ urlpatterns = [
     path("staff/applications/<str:reference>/approve", StaffApplicationApproveView.as_view(), name="api-staff-application-approve"),
     path("staff/applications/<str:reference>/deny", StaffApplicationDenyView.as_view(), name="api-staff-application-deny"),
     path("staff/activate", StaffActivationView.as_view(), name="api-staff-activate"),
+    path("staff/accounts", StaffAccountListView.as_view(), name="api-staff-accounts"),
+    path("staff/accounts/<int:user_id>", StaffAccountUpdateView.as_view(), name="api-staff-account-update"),
+    path("staff/audit", AdministrativeAuditView.as_view(), name="api-staff-audit"),
 ]

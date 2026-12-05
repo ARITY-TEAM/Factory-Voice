@@ -15,6 +15,7 @@ from rest_framework.views import APIView
 
 from .models import AdministrativeAudit, StaffApplication, StaffProfile
 from .serializers import (
+    StaffAccountUpdateSerializer,
     StaffApplicationDecisionSerializer,
     StaffApplicationSubmitSerializer,
 )
@@ -365,4 +366,88 @@ class StaffActivationView(APIView):
                 detail={"username": user.username},
             )
         return Response({"ok": True, "username": user.username})
+
+
+class StaffAccountListView(APIView):
+    permission_classes = [IsSuperuser]
+
+    def get(self, request):
+        search = str(request.query_params.get("search", "")).strip()
+        users = get_user_model().objects.filter(is_staff=True).select_related("staff_profile", "staff_application")
+        if search:
+            users = users.filter(
+                Q(username__icontains=search)
+                | Q(email__icontains=search)
+                | Q(first_name__icontains=search)
+            )
+        return Response(
+            [
+                {
+                    "id": user.id,
+                    "username": user.username,
+                    "email": user.email,
+                    "is_active": user.is_active,
+                    "is_superuser": user.is_superuser,
+                    "role": getattr(getattr(user, "staff_profile", None), "role", "superadmin"),
+                    "date_joined": user.date_joined,
+                }
+                for user in users
+            ]
+        )
+
+
+class StaffAccountUpdateView(APIView):
+    permission_classes = [IsSuperuser]
+
+    def patch(self, request, user_id):
+        serializer = StaffAccountUpdateSerializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        user = get_user_model().objects.filter(id=user_id).first()
+        if not user or not user.is_staff:
+            return Response({"error": "not_found"}, status=status.HTTP_404_NOT_FOUND)
+        if user.is_superuser:
+            return Response(
+                {"error": "superuser_accounts_are_not_managed_here"},
+                status=status.HTTP_403_FORBIDDEN,
+            )
+        is_active = serializer.validated_data["is_active"]
+        if not is_active:
+            user.is_active = False
+            action = "staff_account_deactivated"
+        else:
+            user.is_active = True
+            action = "staff_account_activated"
+        user.save(update_fields=["is_active"])
+        role = serializer.validated_data.get("role")
+        if role and hasattr(user, "staff_profile"):
+            user.staff_profile.role = role
+            user.staff_profile.save(update_fields=["role"])
+        AdministrativeAudit.objects.create(
+            action=action,
+            actor=request.user,
+            target_type="staff_account",
+            target_id=str(user.id),
+            detail={"is_active": is_active, "role": role},
+        )
+        return Response({"id": user.id, "is_active": user.is_active})
+
+
+class AdministrativeAuditView(APIView):
+    permission_classes = [IsSuperuser]
+
+    def get(self, request):
+        return Response(
+            [
+                {
+                    "id": item.id,
+                    "action": item.action,
+                    "actor": item.actor.get_username() if item.actor else "system",
+                    "target_type": item.target_type,
+                    "target_id": item.target_id,
+                    "detail": item.detail,
+                    "created_at": item.created_at,
+                }
+                for item in AdministrativeAudit.objects.select_related("actor")[:200]
+            ]
+        )
 
