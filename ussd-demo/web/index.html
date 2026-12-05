@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Semuge — Anonymous USSD reporting demo</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="banner" role="note">
+      Demo only. All data on this page is fictional. Never enter real survivor
+      information or real phone numbers.
+    </div>
+
+    <header class="hero">
+      <p class="eyebrow">SEMUGE</p>
+      <h1>Anonymous reporting, without a smartphone</h1>
+      <p class="lede">
+        A worker dials a USSD code, reports at her own pace, and receives a case
+        code. A case worker sees only what she chose to share — no name, no phone
+        number, no story.
+      </p>
+    </header>
+
+    <main>
+      <section class="grid">
+        <article class="panel phone-panel">
+          <h2>Worker phone</h2>
+          <p class="muted">
+            USSD simulator. Dial, choose a language, follow the menu. Press
+            <strong>0</strong> to leave and <strong>9</strong> to switch language.
+            Choose <strong>2</strong> to check a case or report it again.
+          </p>
+
+          <div class="phone">
+            <div class="phone-screen">
+              <div class="phone-status">
+                <span id="screenMeta" class="meta">Ready</span>
+              </div>
+              <pre id="screenText">Dial *712# to start</pre>
+              <div class="phone-input"><span>›</span><span id="phoneInput">&nbsp;</span></div>
+            </div>
+
+            <div class="phone-actions">
+              <button id="dialBtn" class="call" type="button">Dial *712#</button>
+              <button id="endBtn" class="end" type="button">End</button>
+            </div>
+
+            <div class="keypad">
+              <button type="button" class="key" data-key="1">1</button>
+              <button type="button" class="key" data-key="2">2</button>
+              <button type="button" class="key" data-key="3">3</button>
+              <button type="button" class="key" data-key="4">4</button>
+              <button type="button" class="key" data-key="5">5</button>
+              <button type="button" class="key" data-key="6">6</button>
+              <button type="button" class="key" data-key="7">7</button>
+              <button type="button" class="key" data-key="8">8</button>
+              <button type="button" class="key" data-key="9">9</button>
+              <button type="button" class="key" data-key="*">*</button>
+              <button type="button" class="key" data-key="0">0</button>
+              <button type="button" class="key" data-key="#">#</button>
+            </div>
+
+            <div class="keypad keypad-bottom">
+              <button type="button" class="key" data-key="clear">C</button>
+              <button type="button" id="sendBtn" class="key send">Send</button>
+            </div>
+          </div>
+
+          <div id="recentCase" class="recent" hidden>
+            <div class="recent-info">
+              <span class="meta">Recent case</span>
+              <strong id="recentCode" class="code"></strong>
+            </div>
+            <button id="reportAgainBtn" class="warn" type="button">
+              Report again
+            </button>
+            <p class="hint">
+              Repeats the same case, reopens it, and escalates it. In USSD:
+              <strong>2</strong> → code → <strong>1</strong> → <strong>1</strong>.
+            </p>
+          </div>
+
+          <div class="mode">
+            <label class="switch">
+              <input type="checkbox" id="liveToggle" />
+              Use live backend
+            </label>
+            <input
+              id="apiBase"
+              type="url"
+              placeholder="https://your-ngrok-url.ngrok-free.app"
+              autocomplete="off"
+            />
+          </div>
+          <p class="hint">
+            Local mode runs the same engine as the server. Live mode posts the
+            real USSD webhook to your backend.
+          </p>
+        </article>
+
+        <article class="panel dash-panel">
+          <div class="dash-head">
+            <h2>Case worker dashboard</h2>
+            <button id="refreshBtn" class="ghost" type="button">Refresh</button>
+          </div>
+
+          <div class="live-bar">
+            <span id="liveStatus" class="meta">Local demo data</span>
+            <input
+              id="adminPass"
+              type="password"
+              placeholder="Admin password"
+              autocomplete="off"
+            />
+            <button id="connectBtn" class="ghost" type="button">Connect</button>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Code</th>
+                  <th>Severity</th>
+                  <th>Department</th>
+                  <th>Status</th>
+                  <th>Flags</th>
+                  <th>Age</th>
+                </tr>
+              </thead>
+              <tbody id="caseRows"></tbody>
+            </table>
+          </div>
+
+          <div class="dash-actions">
+            <button id="skipBtn" class="warn" type="button">Skip 48 hours</button>
+            <span class="hint">
+              Escalates serious cases that were never answered.
+            </span>
+          </div>
+
+          <h3>Reports by department</h3>
+          <div id="chart" class="chart"></div>
+        </article>
+      </section>
+
+      <section class="principles">
+        <h2>Design principles</h2>
+        <div class="principle-grid">
+          <article class="principle">
+            <h3>1. Safety first</h3>
+            <p>
+              The flow is short, works on any handset, and never forces a
+              survivor to describe what happened.
+            </p>
+          </article>
+          <article class="principle">
+            <h3>2. Anonymous by default</h3>
+            <p>
+              No names, no raw phone numbers, no free-text story. Phone numbers
+              are keyed hashes and only kept with consent.
+            </p>
+          </article>
+          <article class="principle">
+            <h3>3. Survivor control</h3>
+            <p>
+              She chooses severity and whether anyone may contact her. The
+              discreet SMS never names abuse or the factory.
+            </p>
+          </article>
+          <article class="principle">
+            <h3>4. Accessible and multilingual</h3>
+            <p>
+              USSD needs no data or smartphone. English and Amharic ship now;
+              Afaan Oromoo and Tigrinya plug into the same engine.
+            </p>
+          </article>
+          <article class="principle">
+            <h3>5. Accountable response</h3>
+            <p>
+              Every case has an owner, a status, and a 48-hour escalation rule.
+              Retaliation flags are visible to case workers.
+            </p>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>
+        Semuge is a prototype. It is not an emergency service and does not
+        contact the police or a shelter automatically. Demo data is synthetic.
+      </p>
+    </footer>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>

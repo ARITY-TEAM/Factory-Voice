@@ -1,0 +1,177 @@
+﻿{
+    "generatedAt":  "2026-12-03T14:04:21.778Z",
+    "device":  "Phone emulation 390x844 @2x (touch)",
+    "initial":  {
+                    "viewport":  {
+                                     "w":  390,
+                                     "h":  844
+                                 },
+                    "page":  {
+                                 "w":  390,
+                                 "h":  3442
+                             },
+                    "overflow":  0,
+                    "h1":  "32.8px",
+                    "card":  {
+                                 "x":  20,
+                                 "y":  427,
+                                 "w":  350,
+                                 "h":  1392
+                             },
+                    "aside":  {
+                                  "x":  20,
+                                  "y":  1843,
+                                  "w":  350,
+                                  "h":  673
+                              },
+                    "category":  {
+                                     "x":  39,
+                                     "y":  622,
+                                     "w":  312,
+                                     "h":  52
+                                 },
+                    "submit":  {
+                                   "x":  39,
+                                   "y":  1687,
+                                   "w":  312,
+                                   "h":  56
+                               },
+                    "hasReportPage":  true,
+                    "hasUssd":  true
+                },
+    "fill":  {
+                 "category":  "unsafe_conditions",
+                 "dangerChecked":  true,
+                 "descriptionLength":  228,
+                 "submitDisabled":  false
+             },
+    "submitted":  {
+                      "clicked":  true
+                  },
+    "outcome":  {
+                    "state":  "receipt",
+                    "text":  "âœ“\nReport submitted successfully\n\nWrite down or copy your case code and PIN before leaving.\n\nREPORT SUBMITTED\n\nKeep these details somewhere safe\n\nYou will need both your case code and PIN to check progress. The PIN is shown only in this confirmation.\n\nCASE CODE\n45147661\nCopy case code\nPRIVATE PIN\n6015\nCopy PIN\nWhat to do next\n1\nSave your details\n\nWrite down the case code and PIN, or copy them somewhere private.\n\n2\nTrack your case\n\nUse Track a Case at any time to see updates and messages from staff.\n\n3\nStay safe\n\nShare only what feels safe. You can remain anonymous throughout.\n\nThis service is not an emergency response service. If someone is in immediate danger, contact local emergency support if it is safe to do so.\n\nTrack this report\nSubmit another report",
+                    "caseCode":  "45147661",
+                    "pin":  "6015"
+                },
+    "track":  {
+                  "hash":  "#track",
+                  "heading":  "Track your report",
+                  "bodyStart":  "PRIVATE CASE FOLLOW-UP\n\nTrack your report\n\nEnter the case code and PIN you received after submitting your report. Keep both private.\n\n8-digit case code4-digit PINCheck status",
+                  "clickedTrack":  true
+              },
+    "screenshots":  [
+                        {
+                            "name":  "01-report-form-top.png",
+                            "ok":  true,
+                            "file":  "C:\\Users\\HP\\Desktop\\ARITY\\TISMA\\artifacts\\report-flow\\01-report-form-top.png"
+                        },
+                        {
+                            "name":  "01-report-form-full.png",
+                            "ok":  true,
+                            "file":  "C:\\Users\\HP\\Desktop\\ARITY\\TISMA\\artifacts\\report-flow\\01-report-form-full.png"
+                        },
+                        {
+                            "name":  "02-report-form-fields.png",
+                            "ok":  true,
+                            "file":  "C:\\Users\\HP\\Desktop\\ARITY\\TISMA\\artifacts\\report-flow\\02-report-form-fields.png"
+                        },
+                        {
+                            "name":  "03-report-form-filled.png",
+                            "ok":  true,
+                            "file":  "C:\\Users\\HP\\Desktop\\ARITY\\TISMA\\artifacts\\report-flow\\03-report-form-filled.png"
+                        },
+                        {
+                            "name":  "04-report-receipt-top.png",
+                            "ok":  true,
+                            "file":  "C:\\Users\\HP\\Desktop\\ARITY\\TISMA\\artifacts\\report-flow\\04-report-receipt-top.png"
+                        },
+                        {
+                            "name":  "04-report-receipt-full.png",
+                            "ok":  true,
+                            "file":  "C:\\Users\\HP\\Desktop\\ARITY\\TISMA\\artifacts\\report-flow\\04-report-receipt-full.png"
+                        },
+                        {
+                            "name":  "05-track-case.png",
+                            "ok":  true,
+                            "file":  "C:\\Users\\HP\\Desktop\\ARITY\\TISMA\\artifacts\\report-flow\\05-track-case.png"
+                        }
+                    ],
+    "mobileAudit":  {
+                        "overflowItems":  0,
+                        "boxes":  {
+                                      "hero":  {
+                                                   "x":  20,
+                                                   "y":  20,
+                                                   "w":  350,
+                                                   "h":  381
+                                               },
+                                      "h1":  {
+                                                 "x":  20,
+                                                 "y":  55,
+                                                 "w":  350,
+                                                 "h":  68
+                                             },
+                                      "h1Styles":  {
+                                                       "fontSize":  "32.8px",
+                                                       "lineHeight":  "33.784px",
+                                                       "color":  "rgb(53, 24, 121)",
+                                                       "fontFamily":  "Fraunces, Georgia, serif"
+                                                   },
+                                      "lede":  {
+                                                   "x":  20,
+                                                   "y":  138,
+                                                   "w":  350,
+                                                   "h":  113
+                                               },
+                                      "ledeStyles":  {
+                                                         "fontSize":  "16.8px",
+                                                         "lineHeight":  "28.224px",
+                                                         "color":  "rgb(91, 85, 112)",
+                                                         "fontFamily":  "\"Plus Jakarta Sans\", \"Segoe UI\", Arial, sans-serif"
+                                                     },
+                                      "card":  {
+                                                   "x":  20,
+                                                   "y":  427,
+                                                   "w":  350,
+                                                   "h":  1392
+                                               },
+                                      "aside":  {
+                                                    "x":  20,
+                                                    "y":  1843,
+                                                    "w":  350,
+                                                    "h":  673
+                                                },
+                                      "category":  {
+                                                       "x":  39,
+                                                       "y":  622,
+                                                       "w":  312,
+                                                       "h":  52
+                                                   },
+                                      "dangerGroup":  {
+                                                          "x":  39,
+                                                          "y":  696,
+                                                          "w":  312,
+                                                          "h":  228
+                                                      },
+                                      "description":  {
+                                                          "x":  40,
+                                                          "y":  1255,
+                                                          "w":  310,
+                                                          "h":  132
+                                                      },
+                                      "submit":  {
+                                                     "x":  39,
+                                                     "y":  1687,
+                                                     "w":  312,
+                                                     "h":  56
+                                                 },
+                                      "ussd":  {
+                                                   "x":  20,
+                                                   "y":  2544,
+                                                   "w":  350,
+                                                   "h":  806
+                                               }
+                                  }
+                    }
+}
