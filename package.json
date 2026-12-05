@@ -1,0 +1,22 @@
+{
+  "name": "hear-me",
+  "version": "0.1.0",
+  "private": true,
+  "packageManager": "pnpm@11.21.0",
+  "scripts": {
+    "setup": "node scripts/setup.mjs",
+    "start": "node scripts/dev.mjs",
+    "dev": "node scripts/dev.mjs",
+    "dev:web": "pnpm --filter @hear-me/web dev",
+    "dev:dashboard": "pnpm --filter @hear-me/web dev:dashboard",
+    "build:web": "pnpm --filter @hear-me/web build",
+    "build:dashboard": "pnpm --filter @hear-me/web build:dashboard",
+    "typecheck:web": "pnpm --filter @hear-me/web typecheck",
+    "api:run": "node scripts/manage.mjs runserver",
+    "api:check": "node scripts/manage.mjs check",
+    "api:migrate": "node scripts/manage.mjs migrate",
+    "api:test": "node scripts/manage.mjs test tests",
+    "api:seed": "node scripts/manage.mjs seed_demo",
+    "api:loaddata": "node scripts/manage.mjs loaddata fixtures/resources.demo.json"
+  }
+}
