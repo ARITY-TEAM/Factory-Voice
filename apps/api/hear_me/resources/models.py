@@ -1,4 +1,6 @@
 from django.db import models
+from django.conf import settings
+
 from hear_me.categories import CATEGORY_CHOICES
 
 VERIFICATION_STATUS_CHOICES = (
@@ -31,3 +33,33 @@ class Resource(models.Model):
     def __str__(self):
         return self.name
 
+
+class CaseReferral(models.Model):
+    complaint = models.ForeignKey(
+        "complaints.Complaint",
+        related_name="support_referrals",
+        on_delete=models.CASCADE,
+    )
+    resource = models.ForeignKey(
+        Resource,
+        related_name="case_referrals",
+        on_delete=models.PROTECT,
+    )
+    reviewed_by = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        related_name="published_case_referrals",
+        on_delete=models.PROTECT,
+    )
+    published_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        ordering = ["resource__name"]
+        constraints = [
+            models.UniqueConstraint(
+                fields=["complaint", "resource"],
+                name="unique_complaint_support_referral",
+            )
+        ]
+
+    def __str__(self):
+        return f"{self.complaint.case_code}: {self.resource.name}"
