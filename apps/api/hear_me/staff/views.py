@@ -5,19 +5,22 @@ from datetime import timedelta
 
 from django.contrib.auth import get_user_model
 from django.db import transaction
-from django.db.models import Q
+from django.db.models import Count, Q
+from django.db.models.functions import TruncMonth
 from django.utils import timezone
-from rest_framework import status
-from rest_framework.permissions import AllowAny, BasePermission
+from rest_framework.permissions import AllowAny, BasePermission, IsAdminUser, IsAuthenticated
 from rest_framework.response import Response
 from rest_framework.throttling import AnonRateThrottle
 from rest_framework.views import APIView
+from rest_framework import status
 
+from hear_me.complaints.models import CLOSED_STATUSES, Complaint
+from hear_me.complaints.services import apply_sla_escalations
 from .models import AdministrativeAudit, StaffApplication, StaffProfile
 from .serializers import (
-    StaffAccountUpdateSerializer,
     StaffApplicationDecisionSerializer,
     StaffApplicationSubmitSerializer,
+    StaffAccountUpdateSerializer,
 )
 
 
@@ -451,3 +454,81 @@ class AdministrativeAuditView(APIView):
             ]
         )
 
+
+class StaffProfileView(APIView):
+    permission_classes = [IsAuthenticated]
+
+    def get(self, request):
+        user = request.user
+        return Response(
+            {
+                "username": user.get_username(),
+                "is_staff": user.is_staff,
+                "is_superuser": user.is_superuser,
+                "role": "superadmin" if user.is_superuser else getattr(
+                    getattr(user, "staff_profile", None), "role", "caseworker"
+                ),
+                "active": user.is_active,
+            }
+        )
+
+
+class StaffInsightsView(APIView):
+    permission_classes = [IsAdminUser]
+
+    def get(self, request):
+        apply_sla_escalations()
+        now = timezone.now()
+        open_filter = ~Q(status__in=CLOSED_STATUSES)
+        queryset = Complaint.objects.all()
+
+        by_category = {
+            row["category"]: row["count"]
+            for row in queryset.values("category").annotate(count=Count("id"))
+        }
+        by_channel = {
+            row["channel"]: row["count"]
+            for row in queryset.values("channel").annotate(count=Count("id"))
+        }
+        by_status = {
+            row["status"]: row["count"]
+            for row in queryset.values("status").annotate(count=Count("id"))
+        }
+        by_priority = {
+            row["priority"]: row["count"]
+            for row in queryset.values("priority").annotate(count=Count("id"))
+        }
+        monthly = [
+            {
+                "month": row["month"].strftime("%Y-%m"),
+                "count": row["count"],
+            }
+            for row in queryset.annotate(month=TruncMonth("created_at"))
+            .values("month")
+            .annotate(count=Count("id"))
+            .order_by("month")
+        ]
+        workload = {
+            row["assigned_to"]: row["count"]
+            for row in queryset.exclude(assigned_to="").values("assigned_to").annotate(count=Count("id"))
+        }
+        return Response(
+            {
+                "by_category": by_category,
+                "by_channel": by_channel,
+                "by_status": by_status,
+                "by_priority": by_priority,
+                "monthly_submissions": monthly,
+                "workload": workload,
+                "overdue": queryset.filter(response_due_at__lt=now).exclude(status__in=CLOSED_STATUSES).count(),
+                "resolved": queryset.filter(status="resolved").count(),
+                "awaiting_acknowledgement": queryset.filter(status="submitted").count(),
+                "emergency_trend": {
+                    row["month"].strftime("%Y-%m"): row["count"]
+                    for row in queryset.filter(priority="emergency")
+                    .annotate(month=TruncMonth("created_at"))
+                    .values("month")
+                    .annotate(count=Count("id"))
+                },
+            }
+        )

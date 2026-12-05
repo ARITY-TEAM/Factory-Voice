@@ -11,6 +11,8 @@ from .views import (
     StaffApplicationListView,
     StaffApplicationStatusView,
     StaffApplicationSubmitView,
+    StaffProfileView,
+    StaffInsightsView,
 )
 
 urlpatterns = [
@@ -24,4 +26,6 @@ urlpatterns = [
     path("staff/accounts", StaffAccountListView.as_view(), name="api-staff-accounts"),
     path("staff/accounts/<int:user_id>", StaffAccountUpdateView.as_view(), name="api-staff-account-update"),
     path("staff/audit", AdministrativeAuditView.as_view(), name="api-staff-audit"),
+    path("staff/profile", StaffProfileView.as_view(), name="api-staff-profile"),
+    path("staff/insights", StaffInsightsView.as_view(), name="api-staff-insights"),
 ]
