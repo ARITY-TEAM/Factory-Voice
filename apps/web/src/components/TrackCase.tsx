@@ -3,6 +3,7 @@ import { Lock } from "lucide-react";
 import type { ComplaintStatusResponse } from "@hear-me/shared";
 
 import { API_BASE_URL } from "../config";
+import { useLanguage } from "../LanguageContext";
 import "./report.css";
 
 interface TrackCaseProps {
@@ -20,6 +21,7 @@ function formatDateTime(value: string) {
 }
 
 export default function TrackCase({ initialCode = "" }: TrackCaseProps) {
+  const { t } = useLanguage();
   const [caseCode, setCaseCode] = useState(initialCode);
   const [pin, setPin] = useState("");
   const [result, setResult] = useState<ComplaintStatusResponse | null>(null);
@@ -35,7 +37,7 @@ export default function TrackCase({ initialCode = "" }: TrackCaseProps) {
     setError("");
     setResult(null);
     if (!/^\d{8}$/.test(caseCode.trim()) || !/^\d{4}$/.test(pin.trim())) {
-      setError("Enter the 8-digit case code and 4-digit PIN.");
+      setError(t("Enter the 8-digit case code and 4-digit PIN."));
       return;
     }
 
@@ -52,14 +54,14 @@ export default function TrackCase({ initialCode = "" }: TrackCaseProps) {
       if (!response.ok) {
         setError(
           response.status === 404
-            ? "We could not find a report with those details. Check the code and PIN and try again."
-            : "We could not check the report right now. Please try again.",
+            ? t("We could not find a report with those details. Check the code and PIN and try again.")
+            : t("We could not check the report right now. Please try again."),
         );
         return;
       }
       setResult((await response.json()) as ComplaintStatusResponse);
     } catch {
-      setError("We could not reach the tracking service. Please try again.");
+      setError(t("We could not reach the tracking service. Please try again."));
     } finally {
       setLoading(false);
     }
@@ -68,26 +70,24 @@ export default function TrackCase({ initialCode = "" }: TrackCaseProps) {
   return (
     <div className="report-page report-page--track">
       <header className="report-hero report-hero--compact">
-        <p className="report-eyebrow">Private case follow-up</p>
-        <h1>Track your report</h1>
+        <p className="report-eyebrow">{t("Private case follow-up")}</p>
+        <h1>{t("Track your report")}</h1>
         <p className="report-hero-lede">
-          Enter the case code and PIN you received after submitting your report.
-          Keep both private.
+          {t("Enter the case code and PIN you received after submitting your report. Keep both private.")}
         </p>
       </header>
 
       <div className="report-layout">
         <section className="report-card track-panel">
-          <h2>Enter your case details</h2>
+          <h2>{t("Enter your case details")}</h2>
           <p className="report-card-lede">
-            Both the 8-digit case code and the 4-digit PIN are needed to see
-            updates.
+            {t("Both the 8-digit case code and the 4-digit PIN are needed to see updates.")}
           </p>
 
           <form className="report-form track-form" onSubmit={(event) => void lookup(event)}>
             <div className="report-field">
               <label className="field-label" htmlFor="caseCode">
-                8-digit case code
+                {t("8-digit case code")}
               </label>
               <input
                 id="caseCode"
@@ -100,14 +100,14 @@ export default function TrackCase({ initialCode = "" }: TrackCaseProps) {
                 onChange={(event) =>
                   setCaseCode(event.target.value.replace(/\D/g, "").slice(0, 8))
                 }
-                placeholder="For example, 12345678"
+                placeholder={t("For example, 12345678")}
                 required
               />
             </div>
 
             <div className="report-field">
               <label className="field-label" htmlFor="pin">
-                4-digit PIN
+                {t("4-digit PIN")}
               </label>
               <input
                 id="pin"
@@ -120,7 +120,7 @@ export default function TrackCase({ initialCode = "" }: TrackCaseProps) {
                 onChange={(event) =>
                   setPin(event.target.value.replace(/\D/g, "").slice(0, 4))
                 }
-                placeholder="Enter the PIN from your receipt"
+                placeholder={t("Enter the PIN from your receipt")}
                 required
               />
             </div>
@@ -137,11 +137,11 @@ export default function TrackCase({ initialCode = "" }: TrackCaseProps) {
                 className="button button--primary"
                 disabled={loading}
               >
-                {loading ? "Checking report..." : "Check status"}
+                {loading ? t("Checking report...") : t("Check status")}
               </button>
               <p className="report-submit-note">
                 <Lock size={15} aria-hidden="true" />
-                Private lookup. No account needed.
+                {t("Private lookup. No account needed.")}
               </p>
             </div>
           </form>
@@ -150,7 +150,7 @@ export default function TrackCase({ initialCode = "" }: TrackCaseProps) {
             <div className="case-status" aria-live="polite">
               <div className="status-heading">
                 <div>
-                  <span className="status-label">Report status</span>
+                  <span className="status-label">{t("Report status")}</span>
                   <strong className="status-pill">{result.status_display}</strong>
                 </div>
                 <div className="status-heading-badges">
@@ -158,20 +158,20 @@ export default function TrackCase({ initialCode = "" }: TrackCaseProps) {
                     {result.priority_display} priority
                   </span>
                   {result.escalated && (
-                    <strong className="status-pill urgent">Escalated</strong>
+                    <strong className="status-pill urgent">{t("Escalated")}</strong>
                   )}
                 </div>
               </div>
               <dl className="status-details">
-                <dt>Case code</dt>
+                <dt>{t("Case code")}</dt>
                 <dd>{result.case_code}</dd>
-                <dt>Category</dt>
+                <dt>{t("Category")}</dt>
                 <dd>{result.category_display}</dd>
-                <dt>Reports filed</dt>
+                <dt>{t("Reports filed")}</dt>
                 <dd>{result.report_count}</dd>
-                <dt>Submitted</dt>
+                <dt>{t("Submitted")}</dt>
                 <dd>{formatDateTime(result.created_at)}</dd>
-                <dt>Last updated</dt>
+                <dt>{t("Last updated")}</dt>
                 <dd>{formatDateTime(result.updated_at)}</dd>
               </dl>
               <p>{result.message}</p>
@@ -181,20 +181,18 @@ export default function TrackCase({ initialCode = "" }: TrackCaseProps) {
                 aria-live="polite"
               >
                 <h3 id="track-staff-recommendation-heading">
-                  Recommendation from the caseworker
+                  {t("Recommendation from the caseworker")}
                 </h3>
                 {result.staff_recommendation.trim() ? (
                   <p>{result.staff_recommendation}</p>
                 ) : (
                   <p className="track-recommendation-pending">
-                    A caseworker has not added a recommendation yet. Please
-                    check back later.
+                    {t("A caseworker has not added a recommendation yet. Please check back later.")}
                   </p>
                 )}
               </section>
               <p className="note">
-                This page shows case status only. It does not display private
-                notes or contact details.
+                {t("This page shows case status only. It does not display private notes or contact details.")}
               </p>
               <button
                 type="button"
@@ -205,28 +203,26 @@ export default function TrackCase({ initialCode = "" }: TrackCaseProps) {
                   setPin("");
                 }}
               >
-                Check another report
+                {t("Check another report")}
               </button>
             </div>
           )}
         </section>
 
-        <aside className="report-aside" aria-label="Tracking help">
+        <aside className="report-aside" aria-label={t("Tracking help")}>
           <section className="report-aside-card report-aside-card--soft">
             <span className="report-aside-icon">
               <Lock size={20} aria-hidden="true" />
             </span>
-            <h3>Keep it private</h3>
+            <h3>{t("Keep it private")}</h3>
             <p>
-              Never share your PIN. Staff will not ask for it in a message, and
-              it is only shown on your receipt.
+              {t("Never share your PIN. Staff will not ask for it in a message, and it is only shown on your receipt.")}
             </p>
           </section>
           <section className="report-aside-card">
-            <p className="report-aside-eyebrow">Lost your details?</p>
+            <p className="report-aside-eyebrow">{t("Lost your details?")}</p>
             <p>
-              If you cannot find your case code or PIN, submit a new report and
-              save the new details somewhere safe.
+              {t("If you cannot find your case code or PIN, submit a new report and save the new details somewhere safe.")}
             </p>
           </section>
         </aside>

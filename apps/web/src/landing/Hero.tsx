@@ -1,6 +1,7 @@
 import { ArrowRight, ArrowUpRight, LockKeyhole, ShieldCheck, Smartphone } from "lucide-react";
 
 import Reveal from "./Reveal";
+import { useLanguage } from "../LanguageContext";
 
 interface HeroProps {
   onReport: () => void;
@@ -8,6 +9,7 @@ interface HeroProps {
 }
 
 export default function Hero({ onReport, onTrack }: HeroProps) {
+  const { t } = useLanguage();
   return (
     <section className="hero hero--cover" id="home">
       <div className="hero-backdrop" aria-hidden="true">
@@ -23,29 +25,28 @@ export default function Hero({ onReport, onTrack }: HeroProps) {
         <Reveal className="hero-copy hero-copy--cover">
           <span className="hero-badge">
             <ShieldCheck aria-hidden="true" />
-            Safe <span aria-hidden="true">•</span> Confidential <span aria-hidden="true">•</span> Independent
+            {t("Safe")} <span aria-hidden="true">•</span> {t("Confidential")} <span aria-hidden="true">•</span> {t("Independent")}
           </span>
 
           <h1>
-            <span className="hero-title-line">Every Worker</span>
+            <span className="hero-title-line">{t("Every Worker")}</span>
             <span className="hero-accent">
-              <span className="hero-title-line">Deserves to</span>
-              <span className="hero-title-line">Be Heard.</span>
+              <span className="hero-title-line">{t("Deserves to")}</span>
+              <span className="hero-title-line">{t("Be Heard.")}</span>
             </span>
           </h1>
 
           <p className="hero-description">
-            A Safe and Confidential Platform for Factory Workers in Ethiopia to Report Workplace Problems, Get Support,
-            and Track Their Cases.
+            {t("A Safe and Confidential Platform for Factory Workers in Ethiopia to Report Workplace Problems, Get Support, and Track Their Cases.")}
           </p>
 
           <div className="hero-actions">
             <button type="button" className="btn btn--primary" onClick={onReport}>
-              Report a Case
+              {t("Report a Case")}
               <ArrowRight aria-hidden="true" />
             </button>
             <button type="button" className="btn btn--ghost" onClick={onTrack}>
-              Track Your Case
+              {t("Track Your Case")}
               <ArrowUpRight aria-hidden="true" />
             </button>
           </div>
@@ -54,7 +55,7 @@ export default function Hero({ onReport, onTrack }: HeroProps) {
             <span className="hero-trust-icon" aria-hidden="true">
               <LockKeyhole />
             </span>
-            Every worker deserves to be heard.
+            {t("Every worker deserves to be heard.")}
           </p>
         </Reveal>
       </div>
@@ -63,15 +64,15 @@ export default function Hero({ onReport, onTrack }: HeroProps) {
         <Reveal className="hero-trust-strip" delay={220}>
           <div>
             <ShieldCheck aria-hidden="true" />
-            <span><strong>Confidential by design</strong> Your identity is protected.</span>
+            <span><strong>{t("Confidential by design")}</strong> {t("Your identity is protected.")}</span>
           </div>
           <div>
             <LockKeyhole aria-hidden="true" />
-            <span><strong>Private case code</strong> Follow up on your own terms.</span>
+            <span><strong>{t("Private case code")}</strong> {t("Follow up on your own terms.")}</span>
           </div>
           <div>
             <Smartphone aria-hidden="true" />
-            <span><strong>Multiple channels</strong> Web and USSD.</span>
+            <span><strong>{t("Multiple channels")}</strong> {t("Web and USSD.")}</span>
           </div>
         </Reveal>
       </div>

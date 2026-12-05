@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import { ArrowUpRight, Menu, Moon, Sun, X } from "lucide-react";
 
 import { useTheme } from "../ThemeContext";
+import { useLanguage } from "../LanguageContext";
 import Brand from "./Brand";
 
 export type NavKey =
@@ -46,6 +47,7 @@ export default function SiteHeader({
 }: SiteHeaderProps) {
   const [isScrolled, setIsScrolled] = useState(false);
   const { theme, toggleTheme } = useTheme();
+  const { language, setLanguage, t } = useLanguage();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -62,12 +64,12 @@ export default function SiteHeader({
   }, []);
 
   const links: NavLink[] = [
-    { key: "home", label: "Home", action: onGoHome },
-    { key: "how", label: "How It Works", action: () => onSection("how-it-works") },
-    { key: "about", label: "About", action: () => onSection("mission") },
-    { key: "support", label: "Support", action: onSupport },
-    { key: "track", label: "Track a Case", action: onTrack },
-    { key: "faqs", label: "FAQs", action: () => onSection("faqs") },
+    { key: "home", label: t("Home"), action: onGoHome },
+    { key: "how", label: t("How It Works"), action: () => onSection("how-it-works") },
+    { key: "about", label: t("About"), action: () => onSection("mission") },
+    { key: "support", label: t("Support"), action: onSupport },
+    { key: "track", label: t("Track a Case"), action: onTrack },
+    { key: "faqs", label: t("FAQs"), action: () => onSection("faqs") },
   ];
 
   const isTransparent = isHome && !isScrolled && !menuOpen;
@@ -80,7 +82,7 @@ export default function SiteHeader({
       <div className="site-container site-header-inner">
         <Brand onClick={onGoHome} tone={isTransparent ? "light" : "dark"} />
 
-        <nav className="site-nav" aria-label="Main navigation">
+        <nav className="site-nav" aria-label={t("Main navigation")}>
           {links.filter((link) => link.key !== "support" && link.key !== "track").map((link) => (
             <button
               key={link.key}
@@ -101,10 +103,10 @@ export default function SiteHeader({
                 className="site-header-shortcut"
                 onClick={onTrack}
               >
-                Track a Case
+                {t("Track a Case")}
               </button>
               <button type="button" className="site-cta" onClick={onReport}>
-                Report a Case
+                {t("Report a Case")}
                 <ArrowUpRight aria-hidden="true" />
               </button>
             </>
@@ -114,8 +116,8 @@ export default function SiteHeader({
             type="button"
             className="site-theme-toggle"
             onClick={toggleTheme}
-            aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} theme`}
-            title={`Switch to ${theme === "dark" ? "light" : "dark"} theme`}
+            aria-label={t(theme === "dark" ? "Switch to light theme" : "Switch to dark theme")}
+            title={t(theme === "dark" ? "Switch to light theme" : "Switch to dark theme")}
           >
             {theme === "dark" ? (
               <Sun aria-hidden="true" />
@@ -123,6 +125,25 @@ export default function SiteHeader({
               <Moon aria-hidden="true" />
             )}
           </button>
+
+          <label className="visually-hidden" htmlFor="site-language">
+            {t("Switch language")}
+          </label>
+          <div className="site-language-control">
+            <select
+              id="site-language"
+              className="site-language-select"
+              value={language}
+              onChange={(event) => setLanguage(event.target.value as "en" | "am")}
+              aria-label={t(language === "en" ? "Switch to Amharic" : "Switch to English")}
+            >
+              <option value="en">English</option>
+              <option value="am">አማርኛ</option>
+            </select>
+            <span className="site-language-initial" aria-hidden="true">
+              {language === "en" ? "E" : "አ"}
+            </span>
+          </div>
 
           <button
             type="button"
@@ -133,7 +154,7 @@ export default function SiteHeader({
           >
             {menuOpen ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
             <span className="visually-hidden">
-              {menuOpen ? "Close navigation" : "Open navigation"}
+              {t(menuOpen ? "Close navigation" : "Open navigation")}
             </span>
           </button>
         </div>
@@ -143,7 +164,7 @@ export default function SiteHeader({
         id="site-mobile-menu"
         className={menuOpen ? "site-mobile is-open" : "site-mobile"}
       >
-        <nav className="site-mobile-nav" aria-label="Mobile navigation">
+        <nav className="site-mobile-nav" aria-label={t("Mobile navigation")}>
           {links.map((link) => (
             <button
               key={link.key}
@@ -162,7 +183,7 @@ export default function SiteHeader({
           className="site-cta site-mobile-cta"
           onClick={onReport}
         >
-          Report a Case
+          {t("Report a Case")}
           <ArrowUpRight aria-hidden="true" />
         </button>
       </div>

@@ -29,6 +29,7 @@ import {
 
 import { AiApiClientError, analyzeScenarioWithAi } from "../aiApi";
 import { API_BASE_URL } from "../config";
+import { useLanguage } from "../LanguageContext";
 import AiAnalysisResult from "./AiAnalysisResult";
 import PhoneSimulator from "./PhoneSimulator";
 import VoiceRecorderInput from "./VoiceRecorderInput";
@@ -107,6 +108,7 @@ interface ReportFormProps {
 }
 
 export default function ReportForm({ onTrack }: ReportFormProps) {
+  const { t } = useLanguage();
   const wizardRef = useRef<HTMLElement | null>(null);
   const hasChangedStepRef = useRef(false);
   const submittingRef = useRef(false);
@@ -149,15 +151,15 @@ export default function ReportForm({ onTrack }: ReportFormProps) {
 
   function nextWebStep() {
     if (webStep === 1 && !category) {
-      setError("Choose a workplace problem category to continue.");
+      setError(t("Choose a workplace problem category to continue."));
       return;
     }
     if (webStep === 2 && immediateDanger === null) {
-      setError("Please answer whether anyone is in immediate danger.");
+      setError(t("Please answer whether anyone is in immediate danger."));
       return;
     }
     if (webStep === 3 && needsPhone && !safeContact.trim()) {
-      setError("Enter a safe phone number or choose another contact method.");
+      setError(t("Enter a safe phone number or choose another contact method."));
       return;
     }
     if (webStep >= WEB_STEPS.length) return;
@@ -193,16 +195,16 @@ export default function ReportForm({ onTrack }: ReportFormProps) {
   async function copyCredential(value: string, label: string) {
     try {
       await navigator.clipboard.writeText(value);
-      setCopied(`${label} copied`);
+      setCopied(t("{label} copied").replace("{label}", t(label)));
     } catch {
-      setCopied("Copy is unavailable here. Please write the details down.");
+      setCopied(t("Copy is unavailable here. Please write the details down."));
     }
   }
 
   async function analyzeDescription() {
     if (!aiConsent || !description.trim()) {
       setAiError(
-        "Check the optional AI consent box and enter or transcribe a description first.",
+        t("Check the optional AI consent box and enter or transcribe a description first."),
       );
       setAiRetryable(false);
       return;
@@ -228,7 +230,7 @@ export default function ReportForm({ onTrack }: ReportFormProps) {
         if (err.fallback) setAiAnalysis(err.fallback);
       } else {
         setAiError(
-          "AI category assist is unavailable right now. You can select a category manually above.",
+          t("AI category assist is unavailable right now. You can select a category manually above."),
         );
         setAiRetryable(true);
       }
@@ -248,15 +250,15 @@ export default function ReportForm({ onTrack }: ReportFormProps) {
     if (submittingRef.current) return;
     setError("");
     if (!category) {
-      setError("Choose a workplace problem category.");
+      setError(t("Choose a workplace problem category."));
       return;
     }
     if (immediateDanger === null) {
-      setError("Please answer whether anyone is in immediate danger.");
+      setError(t("Please answer whether anyone is in immediate danger."));
       return;
     }
     if (needsPhone && !safeContact.trim()) {
-      setError("Enter a safe phone number or choose another contact method.");
+      setError(t("Enter a safe phone number or choose another contact method."));
       return;
     }
 
@@ -281,15 +283,15 @@ export default function ReportForm({ onTrack }: ReportFormProps) {
       if (!response.ok) {
         setError(
           response.status === 400
-            ? "Some report details need attention. Check the fields and try again."
-            : "We could not submit the report. Please try again.",
+            ? t("Some report details need attention. Check the fields and try again.")
+            : t("We could not submit the report. Please try again."),
         );
         return;
       }
       setResult((await response.json()) as ComplaintCreatedResponse);
       window.scrollTo({ top: 0, behavior: "smooth" });
     } catch {
-      setError("We could not reach the reporting service. Please try again.");
+      setError(t("We could not reach the reporting service. Please try again."));
     } finally {
       submittingRef.current = false;
       setSubmitting(false);
@@ -305,42 +307,40 @@ export default function ReportForm({ onTrack }: ReportFormProps) {
               ✓
             </span>
             <div>
-              <strong>Report submitted successfully</strong>
-              <p>Write down or copy your case code and PIN before leaving.</p>
+              <strong>{t("Report submitted successfully")}</strong>
+              <p>{t("Write down or copy your case code and PIN before leaving.")}</p>
             </div>
           </div>
-          <p className="report-eyebrow">Report submitted</p>
-          <h1>Keep these details somewhere safe</h1>
+          <p className="report-eyebrow">{t("Report submitted")}</p>
+          <h1>{t("Keep these details somewhere safe")}</h1>
           <p className="report-card-lede">
-            You will need both your case code and PIN to check progress. The PIN
-            is shown only in this confirmation.
+            {t("You will need both your case code and PIN to check progress. The PIN is shown only in this confirmation.")}
           </p>
           <p className="report-card-lede">
-            A caseworker&apos;s written recommendation will appear in Track a
-            Case after they review your report.
+            {t("A caseworker's written recommendation will appear in Track a Case after they review your report.")}
           </p>
           <div className="case-receipt">
             <div>
-              <span>Case code</span>
+              <span>{t("Case code")}</span>
               <strong className="code">{result.case_code}</strong>
               <button
                 type="button"
                 className="button button--outline button--small"
                 onClick={() => void copyCredential(result.case_code, "Case code")}
               >
-                Copy case code
+                {t("Copy case code")}
               </button>
             </div>
             {result.pin && (
               <div>
-                <span>Private PIN</span>
+                <span>{t("Private PIN")}</span>
                 <strong className="code">{result.pin}</strong>
                 <button
                   type="button"
                   className="button button--outline button--small"
                   onClick={() => void copyCredential(result.pin ?? "", "PIN")}
                 >
-                  Copy PIN
+                  {t("Copy PIN")}
                 </button>
               </div>
             )}
@@ -351,44 +351,39 @@ export default function ReportForm({ onTrack }: ReportFormProps) {
             </p>
           )}
           <div className="receipt-next">
-            <h2>What to do next</h2>
+            <h2>{t("What to do next")}</h2>
             <ol className="report-steps">
               <li>
                 <span>1</span>
                 <div>
-                  <strong>Save your details</strong>
+                  <strong>{t("Save your details")}</strong>
                   <p>
-                    Write down the case code and PIN, or copy them somewhere
-                    private.
+                    {t("Write down the case code and PIN, or copy them somewhere private.")}
                   </p>
                 </div>
               </li>
               <li>
                 <span>2</span>
                 <div>
-                  <strong>Track your case</strong>
+                  <strong>{t("Track your case")}</strong>
                   <p>
-                    Use Track a Case at any time to see updates and messages
-                    from staff.
+                    {t("Use Track a Case at any time to see updates and messages from staff.")}
                   </p>
                 </div>
               </li>
               <li>
                 <span>3</span>
                 <div>
-                  <strong>Stay safe</strong>
+                  <strong>{t("Stay safe")}</strong>
                   <p>
-                    Share only what feels safe. You can remain anonymous
-                    throughout.
+                    {t("Share only what feels safe. You can remain anonymous throughout.")}
                   </p>
                 </div>
               </li>
             </ol>
           </div>
           <p className="note">
-            This service is not an emergency response service. If someone is in
-            immediate danger, contact local emergency support if it is safe to
-            do so.
+            {t("This service is not an emergency response service. If someone is in immediate danger, contact local emergency support if it is safe to do so.")}
           </p>
           <div className="actions">
             <button
@@ -396,14 +391,14 @@ export default function ReportForm({ onTrack }: ReportFormProps) {
               className="button button--primary"
               onClick={() => onTrack(result.case_code)}
             >
-              Track this report
+              {t("Track this report")}
             </button>
             <button
               type="button"
               className="button button--secondary"
               onClick={reset}
             >
-              Submit another report
+              {t("Submit another report")}
             </button>
           </div>
         </section>
@@ -414,18 +409,16 @@ export default function ReportForm({ onTrack }: ReportFormProps) {
   return (
     <div className="report-page">
       <header className="report-hero">
-        <p className="report-eyebrow">Private reporting</p>
-        <h1>Report a workplace problem</h1>
+        <p className="report-eyebrow">{t("Private reporting")}</p>
+        <h1>{t("Report a workplace problem")}</h1>
         <p className="report-hero-lede">
-          You can report without giving your name, making an account, or
-          providing a phone number. Only the category and the immediate-danger
-          question are required.
+          {t("You can report without giving your name, making an account, or providing a phone number. Only the category and the immediate-danger question are required.")}
         </p>
 
-        <ul className="assurance-chips" aria-label="Report privacy options">
-          <li>No account needed</li>
-          <li>PIN-protected follow-up</li>
-          <li>Description is optional</li>
+        <ul className="assurance-chips" aria-label={t("Report privacy options")}>
+          <li>{t("No account needed")}</li>
+          <li>{t("PIN-protected follow-up")}</li>
+          <li>{t("Description is optional")}</li>
         </ul>
       </header>
 
@@ -439,9 +432,9 @@ export default function ReportForm({ onTrack }: ReportFormProps) {
               <div className="wizard-top">
                 <div className="wizard-progress-head">
                   <span>
-                    Step {webStep} of {WEB_STEPS.length}
+                    {t("Step {step} of {total}").replace("{step}", String(webStep)).replace("{total}", String(WEB_STEPS.length))}
                   </span>
-                  <span>{WEB_STEPS[webStep - 1]?.label}</span>
+                  <span>{t(WEB_STEPS[webStep - 1]?.label ?? "")}</span>
                 </div>
                 <div className="wizard-progress" aria-hidden="true">
                   <span
@@ -450,7 +443,7 @@ export default function ReportForm({ onTrack }: ReportFormProps) {
                     }}
                   />
                 </div>
-                <ol className="wizard-steps" aria-label="Report progress">
+                <ol className="wizard-steps" aria-label={t("Report progress")}>
                   {WEB_STEPS.map((step, index) => {
                     const number = index + 1;
                     const state =
@@ -468,7 +461,7 @@ export default function ReportForm({ onTrack }: ReportFormProps) {
                         <span className="wizard-step-dot" aria-hidden="true">
                           {number < webStep ? <Check size={11} /> : number}
                         </span>
-                        <span className="wizard-step-label">{step.label}</span>
+                        <span className="wizard-step-label">{t(step.label)}</span>
                       </li>
                     );
                   })}
@@ -476,17 +469,17 @@ export default function ReportForm({ onTrack }: ReportFormProps) {
               </div>
 
               <header className="wizard-head">
-                <p className="report-eyebrow">Private web form</p>
-                <h2>{WEB_STEPS[webStep - 1]?.title ?? "Report details"}</h2>
+                <p className="report-eyebrow">{t("Private web form")}</p>
+                <h2>{t(WEB_STEPS[webStep - 1]?.title ?? "Report details")}</h2>
                 <p className="report-card-lede">
                   {webStep === 1 &&
-                    "Choose the closest match. You can explain more in the last step."}
+                    t("Choose the closest match. You can explain more in the last step.")}
                   {webStep === 2 &&
-                    "This helps staff prioritise the report. This site is not an emergency service."}
+                    t("This helps staff prioritise the report. This site is not an emergency service.")}
                   {webStep === 3 &&
-                    "You can stay anonymous, or ask for confidential follow-up through a safe channel."}
+                    t("You can stay anonymous, or ask for confidential follow-up through a safe channel.")}
                   {webStep === 4 &&
-                    "Add as much or as little as you like, review the summary, then send."}
+                    t("Add as much or as little as you like, review the summary, then send.")}
                 </p>
               </header>
 
@@ -506,7 +499,7 @@ export default function ReportForm({ onTrack }: ReportFormProps) {
                     <div
                       className="category-grid"
                       role="radiogroup"
-                      aria-label="What happened?"
+                      aria-label={t("What happened?")}
                     >
                       {COMPLAINT_CATEGORIES.map((item) => {
                         const Icon = CATEGORY_ICONS[item.id];
@@ -531,8 +524,8 @@ export default function ReportForm({ onTrack }: ReportFormProps) {
                               <Icon size={18} />
                             </span>
                             <span className="category-copy">
-                              <strong>{item.displayName}</strong>
-                              <span>{CATEGORY_HINTS[item.id]}</span>
+                              <strong>{t(item.displayName)}</strong>
+                              <span>{t(CATEGORY_HINTS[item.id])}</span>
                             </span>
                             <span className="category-check" aria-hidden="true">
                               <Check size={12} />
@@ -564,8 +557,8 @@ export default function ReportForm({ onTrack }: ReportFormProps) {
                           <AlertTriangle size={18} />
                         </span>
                         <span>
-                          <strong>Yes, someone may be in danger</strong>
-                          <small>We will treat this report as urgent.</small>
+                          <strong>{t("Yes, someone may be in danger")}</strong>
+                          <small>{t("We will treat this report as urgent.")}</small>
                         </span>
                       </label>
                       <label
@@ -585,14 +578,13 @@ export default function ReportForm({ onTrack }: ReportFormProps) {
                           <ShieldCheck size={18} />
                         </span>
                         <span>
-                          <strong>No one is in immediate danger</strong>
-                          <small>Your report will still be reviewed.</small>
+                          <strong>{t("No one is in immediate danger")}</strong>
+                          <small>{t("Your report will still be reviewed.")}</small>
                         </span>
                       </label>
                     </div>
                     <p className="wizard-footnote">
-                      If someone is in immediate danger, contact local emergency
-                      support as well if it is safe to do so.
+                      {t("If someone is in immediate danger, contact local emergency support as well if it is safe to do so.")}
                     </p>
                   </div>
                 )}
@@ -619,8 +611,8 @@ export default function ReportForm({ onTrack }: ReportFormProps) {
                           <UserRound size={18} />
                         </span>
                         <span>
-                          <strong>Stay anonymous</strong>
-                          <small>No name, phone number or follow-up.</small>
+                          <strong>{t("Stay anonymous")}</strong>
+                          <small>{t("No name, phone number or follow-up.")}</small>
                         </span>
                       </label>
                       <label
@@ -643,8 +635,8 @@ export default function ReportForm({ onTrack }: ReportFormProps) {
                           <MessageSquare size={18} />
                         </span>
                         <span>
-                          <strong>Confidential follow-up</strong>
-                          <small>Staff can reply through a safe channel.</small>
+                          <strong>{t("Confidential follow-up")}</strong>
+                          <small>{t("Staff can reply through a safe channel.")}</small>
                         </span>
                       </label>
                     </div>
@@ -652,7 +644,7 @@ export default function ReportForm({ onTrack }: ReportFormProps) {
                     {needsContact && (
                       <div className="wizard-subpanel">
                         <p className="field-label">
-                          How can we contact you safely?
+                          {t("How can we contact you safely?")}
                         </p>
                         <div className="choice-grid choice-grid--3">
                           {CONTACT_OPTIONS.map((method) => (
@@ -670,14 +662,14 @@ export default function ReportForm({ onTrack }: ReportFormProps) {
                                   setError("");
                                 }}
                               />
-                              <strong>{CONTACT_LABELS[method]}</strong>
+                              <strong>{t(CONTACT_LABELS[method])}</strong>
                             </label>
                           ))}
                         </div>
                         {needsPhone && (
                           <div className="report-field report-field--contact">
                             <label className="field-label" htmlFor="safeContact">
-                              Safe phone number
+                              {t("Safe phone number")}
                             </label>
                             <input
                               id="safeContact"
@@ -687,7 +679,7 @@ export default function ReportForm({ onTrack }: ReportFormProps) {
                               onChange={(event) =>
                                 setSafeContact(event.target.value)
                               }
-                              placeholder="Only if it is safe to contact you"
+                              placeholder={t("Only if it is safe to contact you")}
                               required
                             />
                           </div>
@@ -704,49 +696,48 @@ export default function ReportForm({ onTrack }: ReportFormProps) {
                         <MessageSquare size={17} />
                       </span>
                       <div>
-                        <strong>Speak or type — your choice</strong>
+                        <strong>{t("Speak or type — your choice")}</strong>
                         <p>
-                          Add a description if you want. You can skip it and
-                          still send your report.
+                          {t("Add a description if you want. You can skip it and still send your report.")}
                         </p>
                       </div>
                     </div>
 
                     <div className="wizard-review-head">
-                      <strong>Review your report</strong>
-                      <span>Use Change to edit any answer</span>
+                      <strong>{t("Review your report")}</strong>
+                      <span>{t("Use Change to edit any answer")}</span>
                     </div>
 
                     <div className="wizard-review">
                       <div className="review-row">
-                        <span>Category</span>
+                        <span>{t("Category")}</span>
                         <strong>
                           {COMPLAINT_CATEGORIES.find(
                             (item) => item.id === category,
-                          )?.displayName ?? "Not chosen"}
+                          )?.displayName ?? t("Not chosen")}
                         </strong>
                         <button type="button" onClick={() => setWebStep(1)}>
-                          Change
+                          {t("Change")}
                         </button>
                       </div>
                       <div className="review-row">
-                        <span>Immediate danger</span>
+                        <span>{t("Immediate danger")}</span>
                         <strong>
-                          {immediateDanger === true ? "Yes" : "No"}
+                          {t(immediateDanger === true ? "Yes" : "No")}
                         </strong>
                         <button type="button" onClick={() => setWebStep(2)}>
-                          Change
+                          {t("Change")}
                         </button>
                       </div>
                       <div className="review-row">
-                        <span>Reporting as</span>
+                        <span>{t("Reporting as")}</span>
                         <strong>
                           {identity === "anonymous"
-                            ? "Anonymous"
-                            : `Confidential follow-up · ${CONTACT_LABELS[contactMethod]}`}
+                            ? t("Anonymous")
+                            : `${t("Confidential follow-up")} · ${t(CONTACT_LABELS[contactMethod])}`}
                         </strong>
                         <button type="button" onClick={() => setWebStep(3)}>
-                          Change
+                          {t("Change")}
                         </button>
                       </div>
                     </div>
@@ -763,13 +754,12 @@ export default function ReportForm({ onTrack }: ReportFormProps) {
                       }}
                       disabled={submitting}
                       textareaId="description"
-                      label="Optional: describe what happened (type or tap the microphone)"
-                      placeholder="Share only what you feel comfortable including, or tap the microphone to record your voice."
+                      label={t("Optional: describe what happened (type or tap the microphone)")}
+                      placeholder={t("Share only what you feel comfortable including, or tap the microphone to record your voice.")}
                     />
 
                     <p className="note">
-                      Avoid names or details you do not want stored. Your
-                      description is not needed to submit.
+                      {t("Avoid names or details you do not want stored. Your description is not needed to submit.")}
                     </p>
 
                     <div className="report-ai-toggle-bar">
@@ -779,8 +769,8 @@ export default function ReportForm({ onTrack }: ReportFormProps) {
                         onClick={() => setAiAssistOpen((prev) => !prev)}
                       >
                         {aiAssistOpen
-                          ? "Hide optional AI category assist"
-                          : "Optional: Suggest a category from description"}
+                          ? t("Hide optional AI category assist")
+                          : t("Optional: Suggest a category from description")}
                       </button>
                     </div>
 
@@ -799,16 +789,14 @@ export default function ReportForm({ onTrack }: ReportFormProps) {
                             }
                           />
                           <span>
-                            I agree to send the description above to AI to
-                            suggest a category. Avoid names or identifying
-                            details.
+                            {t("I agree to send the description above to AI to suggest a category. Avoid names or identifying details.")}
                           </span>
                         </label>
 
                         <div className="ai-controls-row">
                           <div className="voice-lang-select">
                             <label htmlFor="report-ai-lang">
-                              Response language
+                              {t("Response language")}
                             </label>
                             <select
                               id="report-ai-lang"
@@ -820,9 +808,9 @@ export default function ReportForm({ onTrack }: ReportFormProps) {
                               }
                               disabled={analyzing}
                             >
-                              <option value="eng">English (eng)</option>
+                              <option value="eng">{t("English (eng)")}</option>
                               <option value="amh">
-                                Amharic — አማርኛ (amh)
+                                {t("Amharic — አማርኛ (amh)")}
                               </option>
                             </select>
                           </div>
@@ -835,8 +823,8 @@ export default function ReportForm({ onTrack }: ReportFormProps) {
                             }
                           >
                             {analyzing
-                              ? "Analyzing..."
-                              : "Suggest report category"}
+                              ? t("Analyzing...")
+                              : t("Suggest report category")}
                           </button>
                         </div>
 
@@ -872,7 +860,7 @@ export default function ReportForm({ onTrack }: ReportFormProps) {
                     onClick={previousWebStep}
                     disabled={webStep === 1}
                   >
-                    Back
+                    {t("Back")}
                   </button>
                   {webStep < WEB_STEPS.length ? (
                     <button
@@ -880,7 +868,7 @@ export default function ReportForm({ onTrack }: ReportFormProps) {
                       className="button button--primary"
                       onClick={nextWebStep}
                     >
-                      Continue
+                      {t("Continue")}
                       <ArrowRight size={16} aria-hidden="true" />
                     </button>
                   ) : (
@@ -890,7 +878,7 @@ export default function ReportForm({ onTrack }: ReportFormProps) {
                       onClick={() => void submit()}
                       disabled={submitting}
                     >
-                      {submitting ? "Submitting report..." : "Submit report"}
+                      {submitting ? t("Submitting report...") : t("Submit report")}
                       <ArrowRight size={16} aria-hidden="true" />
                     </button>
                   )}
@@ -898,7 +886,7 @@ export default function ReportForm({ onTrack }: ReportFormProps) {
 
                 <p className="report-submit-note">
                   <Lock size={15} aria-hidden="true" />
-                  No account needed. You stay in control of your details.
+                  {t("No account needed. You stay in control of your details.")}
                 </p>
               </form>
             </section>
@@ -909,24 +897,24 @@ export default function ReportForm({ onTrack }: ReportFormProps) {
                 <div>
                   <p className="report-eyebrow">
                     {channel === "ussd"
-                      ? "USSD simulator"
-                      : "Voicemail simulator"}
+                      ? t("USSD simulator")
+                      : t("Voicemail simulator")}
                   </p>
                   <h2>
                     {channel === "ussd"
-                      ? "Dial *712# on a basic phone"
+                      ? t("Dial *712# on a basic phone")
                       : "Call 0800 712 712"}
                   </h2>
                 </div>
                 <span className="phone-live-badge">
                   <i aria-hidden="true" />
-                  Live demo
+                  {t("Live demo")}
                 </span>
               </div>
               <p className="report-card-lede">
                 {channel === "ussd"
-                  ? "Use the keypad exactly like a basic phone. This runs the real USSD menu and creates a real case."
-                  : "Tap call, record or type a message, then send. This creates a real case."}
+                  ? t("Use the keypad exactly like a basic phone. This runs the real USSD menu and creates a real case.")
+                  : t("Tap call, record or type a message, then send. This creates a real case.")}
               </p>
 
               <PhoneSimulator
@@ -938,12 +926,12 @@ export default function ReportForm({ onTrack }: ReportFormProps) {
           )}
         </div>
 
-        <aside className="report-rail" aria-label="Choose how to report">
-          <p className="rail-eyebrow">Choose how to report</p>
+        <aside className="report-rail" aria-label={t("Choose how to report")}>
+          <p className="rail-eyebrow">{t("Choose how to report")}</p>
           <div
             className="channel-stack"
             role="tablist"
-            aria-label="Reporting channel"
+            aria-label={t("Reporting channel")}
           >
             {REPORT_CHANNELS.map((item) => {
               const Icon = item.icon;
@@ -962,15 +950,15 @@ export default function ReportForm({ onTrack }: ReportFormProps) {
                   </span>
                   <span className="channel-copy">
                     <span className="channel-title-row">
-                      <strong className="channel-title">{item.title}</strong>
+                      <strong className="channel-title">{t(item.title)}</strong>
                       <strong className="channel-title channel-title--short">
-                        {item.short}
+                        {t(item.short)}
                       </strong>
                       {isActive && (
-                        <span className="channel-active-label">Active</span>
+                        <span className="channel-active-label">{t("Active")}</span>
                       )}
                     </span>
-                    <span className="channel-text">{item.text}</span>
+                    <span className="channel-text">{t(item.text)}</span>
                     <span className="channel-meta">{item.meta}</span>
                   </span>
                 </button>
@@ -983,18 +971,16 @@ export default function ReportForm({ onTrack }: ReportFormProps) {
               <ShieldCheck size={18} aria-hidden="true" />
             </span>
             <div>
-              <strong>Private by default</strong>
+              <strong>{t("Private by default")}</strong>
               <p>
-                Stay anonymous, skip the description, and choose if or how staff
-                contact you.
+                {t("Stay anonymous, skip the description, and choose if or how staff contact you.")}
               </p>
             </div>
           </div>
 
           <p className="rail-danger">
             <AlertTriangle size={14} aria-hidden="true" />
-            Not an emergency line. If someone is in danger, contact local
-            emergency support.
+            {t("Not an emergency line. If someone is in danger, contact local emergency support.")}
           </p>
         </aside>
       </div>

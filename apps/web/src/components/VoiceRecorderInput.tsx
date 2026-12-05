@@ -18,9 +18,11 @@ import {
   pickSupportedRecordingMimeType,
   prepareAudioForTranscription,
 } from "../audioFormat";
+import { useLanguage } from "../LanguageContext";
 
 type RecordingPhase =
   | "idle"
+  | "requesting"
   | "recording"
   | "recorded"
   | "transcribing"
@@ -70,6 +72,7 @@ export default function VoiceRecorderInput({
   sending = false,
   sendLabel = "Send message",
 }: VoiceRecorderInputProps) {
+  const { t } = useLanguage();
   const [phase, setPhase] = useState<RecordingPhase>("idle");
   const [elapsedSeconds, setElapsedSeconds] = useState(0);
   const [errorMessage, setErrorMessage] = useState("");
@@ -143,18 +146,27 @@ export default function VoiceRecorderInput({
     ) {
       setPhase("error");
       setErrorMessage(
-        "Microphone recording is not supported in this browser. You can upload an audio file or type below.",
+        t("Microphone recording is not supported in this browser. You can upload an audio file or type below."),
       );
       return;
     }
+
+    setPhase("requesting");
 
     try {
       const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
       streamRef.current = stream;
       const mimeType = pickSupportedRecordingMimeType();
-      const recorder = mimeType
-        ? new MediaRecorder(stream, { mimeType })
-        : new MediaRecorder(stream);
+      let recorder: MediaRecorder;
+      if (mimeType) {
+        try {
+          recorder = new MediaRecorder(stream, { mimeType });
+        } catch {
+          recorder = new MediaRecorder(stream);
+        }
+      } else {
+        recorder = new MediaRecorder(stream);
+      }
 
       chunksRef.current = [];
       recorder.ondataavailable = (event) => {
@@ -169,7 +181,7 @@ export default function VoiceRecorderInput({
         chunksRef.current = [];
         setPhase("error");
         setErrorMessage(
-          "An error occurred while recording audio. You can retry or type manually.",
+          t("An error occurred while recording audio. You can retry or type manually."),
         );
       };
 
@@ -187,13 +199,13 @@ export default function VoiceRecorderInput({
         if (blob.size < 16) {
           setPhase("error");
           setErrorMessage(
-            "No audio was captured. Try recording again or type your message below.",
+            t("No audio was captured. Try recording again or type your message below."),
           );
           return;
         }
         if (blob.size > MAX_AUDIO_BYTES) {
           setPhase("error");
-          setErrorMessage("Audio recording exceeds the 10 MB size limit.");
+          setErrorMessage(t("Audio recording exceeds the 10 MB size limit."));
           return;
         }
 
@@ -220,15 +232,15 @@ export default function VoiceRecorderInput({
       const name = error instanceof DOMException ? error.name : "";
       if (name === "NotAllowedError" || name === "PermissionDeniedError") {
         setErrorMessage(
-          "Microphone permission was denied. You can enable microphone access in browser settings or type your report manually below.",
+          t("Microphone permission was denied. You can enable microphone access in browser settings or type your report manually below."),
         );
       } else if (name === "NotFoundError") {
         setErrorMessage(
-          "No microphone was found on this device. You can upload an audio file or type manually below.",
+          t("No microphone was found on this device. You can upload an audio file or type manually below."),
         );
       } else {
         setErrorMessage(
-          "Could not start microphone recording. You can upload an audio file or type manually below.",
+          t("Could not start microphone recording. You can upload an audio file or type manually below."),
         );
       }
     }
@@ -277,7 +289,7 @@ export default function VoiceRecorderInput({
       if (result.provider === "mock") {
         setPhase("error");
         setErrorMessage(
-          "Live speech-to-text is not configured on this server, so this recording was not transcribed. Ask the administrator to configure a live speech-to-text provider in the server .env file, then retry. You can also type your message below.",
+          t("Live speech-to-text is not configured on this server, so this recording was not transcribed. Ask the administrator to configure a live speech-to-text provider in the server .env file, then retry. You can also type your message below."),
         );
         return;
       }
@@ -294,15 +306,13 @@ export default function VoiceRecorderInput({
       revokePreviewUrl();
       setPendingAudio(null);
       setPhase("ready");
-      setTranscriptNotice(
-        "Transcription added below. Review and edit the text before submitting.",
-      );
+      setTranscriptNotice(t("Transcription added below. Review and edit the text before submitting."));
     } catch (error) {
       setPhase("error");
       setErrorMessage(
         error instanceof AiApiClientError
           ? error.message
-          : "Speech-to-text failed. You can retry or type manually below.",
+          : t("Speech-to-text failed. You can retry or type manually below."),
       );
     }
   };
@@ -319,18 +329,18 @@ export default function VoiceRecorderInput({
     if (!hasAllowedExt) {
       setPhase("error");
       setErrorMessage(
-        "Unsupported audio file format. Choose MP3, WAV, M4A, WebM, or OGG.",
+        t("Unsupported audio file format. Choose MP3, WAV, M4A, WebM, or OGG."),
       );
       return;
     }
     if (file.size < 16) {
       setPhase("error");
-      setErrorMessage("Selected audio file appears empty.");
+      setErrorMessage(t("Selected audio file appears empty."));
       return;
     }
     if (file.size > MAX_AUDIO_BYTES) {
       setPhase("error");
-      setErrorMessage("Selected audio file exceeds the 10 MB limit.");
+      setErrorMessage(t("Selected audio file exceeds the 10 MB limit."));
       return;
     }
 
@@ -347,7 +357,10 @@ export default function VoiceRecorderInput({
     setPhase("recorded");
   };
 
-  const isBusy = phase === "recording" || phase === "transcribing";
+  const isBusy =
+    phase === "requesting" ||
+    phase === "recording" ||
+    phase === "transcribing";
   const canSend =
     variant === "chat" &&
     Boolean(onSend) &&
@@ -366,9 +379,11 @@ export default function VoiceRecorderInput({
       type="button"
       className="voice-mic-btn"
       onClick={() => void startRecording()}
-      disabled={disabled || phase === "transcribing"}
-      aria-label="Record voice message"
-      title="Record voice message"
+      disabled={
+        disabled || phase === "requesting" || phase === "transcribing"
+      }
+      aria-label={t("Record voice message")}
+      title={t("Record voice message")}
     >
       <Mic size={18} aria-hidden="true" />
     </button>
@@ -380,12 +395,12 @@ export default function VoiceRecorderInput({
       className="voice-upload-btn"
       onClick={() => fileInputRef.current?.click()}
       disabled={disabled || phase === "transcribing"}
-      aria-label={variant === "chat" ? "Attach an audio file" : "Upload audio file"}
-      title={
+      aria-label={t(variant === "chat" ? "Attach an audio file" : "Upload audio file")}
+      title={t(
         variant === "chat"
           ? "Attach an audio file (.mp3, .wav, .m4a, .webm, .ogg)"
           : "Upload audio file (.mp3, .wav, .m4a, .webm, .ogg)"
-      }
+      )}
     >
       {variant === "chat" ? (
         <Paperclip size={17} aria-hidden="true" />
@@ -438,7 +453,7 @@ export default function VoiceRecorderInput({
               className="visually-hidden"
               htmlFor={`${textareaId}-speech-lang`}
             >
-              Spoken language
+              {t("Spoken language")}
             </label>
             <select
               id={`${textareaId}-speech-lang`}
@@ -448,10 +463,10 @@ export default function VoiceRecorderInput({
                 onSpeechLanguageChange(event.target.value as AiLanguageCode)
               }
               disabled={disabled || isBusy}
-              aria-label="Spoken language for voice transcription"
+              aria-label={t("Spoken language for voice transcription")}
             >
-              <option value="amh">Amharic (amh)</option>
-              <option value="eng">English (eng)</option>
+              <option value="amh">{t("Amharic (amh)")}</option>
+              <option value="eng">{t("English (eng)")}</option>
               <option value="orm">Afaan Oromoo (orm)</option>
               <option value="tir">Tigrinya (tir)</option>
             </select>
@@ -470,14 +485,25 @@ export default function VoiceRecorderInput({
                 aria-live="polite"
               >
                 <span className="recording-dot" aria-hidden="true" />
-                <span>Recording {formatDuration(elapsedSeconds)}</span>
+                <span>{t("Recording")} {formatDuration(elapsedSeconds)}</span>
+              </span>
+            )}
+
+            {phase === "requesting" && (
+              <span
+                className="voice-transcribing-pill"
+                role="status"
+                aria-live="polite"
+              >
+                <Loader2 size={14} className="spin-icon" aria-hidden="true" />
+                <span>{t("Waiting for microphone permission…")}</span>
               </span>
             )}
 
             {phase === "transcribing" && (
               <span className="voice-transcribing-pill" role="status" aria-live="polite">
                 <Loader2 size={14} className="spin-icon" aria-hidden="true" />
-                <span>Transcribing audio…</span>
+                <span>{t("Transcribing audio…")}</span>
               </span>
             )}
           </div>
@@ -520,7 +546,7 @@ export default function VoiceRecorderInput({
                   onClick={stopRecording}
                 >
                   <Square size={13} aria-hidden="true" />
-                  Stop
+                  {t("Stop")}
                 </button>
                 <button
                   type="button"
@@ -528,7 +554,7 @@ export default function VoiceRecorderInput({
                   onClick={cancelRecording}
                 >
                   <X size={14} aria-hidden="true" />
-                  Cancel
+                  {t("Cancel")}
                 </button>
               </>
             )}
@@ -539,7 +565,7 @@ export default function VoiceRecorderInput({
               accept=".mp3,.wav,.m4a,.webm,.ogg,audio/*"
               className="visually-hidden"
               onChange={handleFileUpload}
-              aria-label="Upload audio recording"
+              aria-label={t("Upload audio recording")}
             />
           </div>
         </div>
@@ -548,11 +574,9 @@ export default function VoiceRecorderInput({
       {phase === "recorded" && pendingAudio && (
         <div className="voice-pending-card" role="status" aria-live="polite">
           <div className="voice-pending-info">
-            <strong>Recording ready</strong>
+            <strong>{t("Recording ready")}</strong>
             <p className="note">
-              Your audio stays in your browser until you click Transcribe.
-              Clicking Transcribe sends this audio to the configured
-              speech-to-text provider.
+              {t("Your audio stays in your browser until you click Transcribe. Clicking Transcribe sends this audio to the configured speech-to-text provider.")}
             </p>
             {pendingAudio.objectUrl && (
               <audio
@@ -571,7 +595,7 @@ export default function VoiceRecorderInput({
               disabled={disabled}
             >
               <Check size={14} aria-hidden="true" />
-              Transcribe
+              {t("Transcribe")}
             </button>
             <button
               type="button"
@@ -580,7 +604,7 @@ export default function VoiceRecorderInput({
               disabled={disabled}
             >
               <X size={14} aria-hidden="true" />
-              Cancel
+              {t("Cancel")}
             </button>
           </div>
         </div>
@@ -603,7 +627,7 @@ export default function VoiceRecorderInput({
                 onClick={() => void transcribePendingAudio()}
               >
                 <RotateCcw size={14} aria-hidden="true" />
-                Retry transcription
+                {t("Retry transcription")}
               </button>
             )}
             {pendingAudio && (
@@ -612,7 +636,7 @@ export default function VoiceRecorderInput({
                 className="button button--secondary button--small"
                 onClick={discardPendingAudio}
               >
-                Discard
+                {t("Discard")}
               </button>
             )}
           </div>

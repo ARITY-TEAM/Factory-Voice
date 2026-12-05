@@ -43,6 +43,7 @@ import {
 } from "../aiApi";
 import { API_BASE_URL } from "../config";
 import { DEMO_RESOURCES } from "../mockResources";
+import { useLanguage } from "../LanguageContext";
 import AiAnalysisResult from "./AiAnalysisResult";
 import VoiceRecorderInput from "./VoiceRecorderInput";
 import "./support.css";
@@ -69,6 +70,7 @@ function categoryName(id: SupportCategoryId) {
 }
 
 export default function SupportExplorer() {
+  const { t } = useLanguage();
   const [selected, setSelected] = useState<SupportCategoryId[]>([]);
   const [description, setDescription] = useState("");
   const [sentMessage, setSentMessage] = useState("");
@@ -156,7 +158,7 @@ export default function SupportExplorer() {
     const text = (overrideText ?? description).trim();
     if (!text || !consent) {
       setErrorMessage(
-        "Enter or record a short description and give consent before requesting AI suggestions.",
+        t("Enter or record a short description and give consent before requesting AI suggestions."),
       );
       setRetryable(false);
       return;
@@ -187,7 +189,7 @@ export default function SupportExplorer() {
         }
       } else {
         setErrorMessage(
-          "Suggestions are unavailable right now. Your message stays in the chat and you can still choose categories manually.",
+          t("Suggestions are unavailable right now. Your message stays in the chat and you can still choose categories manually."),
         );
         setRetryable(true);
       }
@@ -199,7 +201,7 @@ export default function SupportExplorer() {
   const translateDescription = async (target: "eng" | "amh") => {
     const text = description.trim() || sentMessage.trim();
     if (!text || !consent) {
-      setErrorMessage("Enter text and check consent before translating.");
+      setErrorMessage(t("Enter text and check consent before translating."));
       setRetryable(false);
       return;
     }
@@ -219,7 +221,7 @@ export default function SupportExplorer() {
       setErrorMessage(
         error instanceof AiApiClientError
           ? error.message
-          : "Translation is unavailable right now. Your original text is preserved.",
+          : t("Translation is unavailable right now. Your original text is preserved."),
       );
       setRetryable(true);
     } finally {
@@ -241,12 +243,10 @@ export default function SupportExplorer() {
 
   const selectionStatus =
     directoryState === "loading"
-      ? "Loading the support directory…"
+      ? t("Loading the support directory…")
       : selected.length === 0
-        ? "Pick a category to see matching services."
-        : `${matchingResources.length} ${
-            matchingResources.length === 1 ? "service matches" : "services match"
-          } your selection.`;
+        ? t("Pick a category to see matching services.")
+        : `${matchingResources.length} ${t(matchingResources.length === 1 ? "service matches" : "services match")} ${t("your selection")}.`;
 
   return (
     <div className="support-page">
@@ -254,42 +254,39 @@ export default function SupportExplorer() {
         <div className="support-hero-copy">
           <p className="support-eyebrow">
             <LifeBuoy size={14} aria-hidden="true" />
-            Support directory
+            {t("Support directory")}
           </p>
-          <h1>Find support that fits what you are going through.</h1>
+          <h1>{t("Find support that fits what you are going through.")}</h1>
           <p className="support-hero-lede">
-            Browse services for safety, health, legal help and everyday needs.
-            Choose a category, or describe your situation in English or Amharic
-            and let the assistant suggest where to start.
+            {t("Browse services for safety, health, legal help and everyday needs. Choose a category, or describe your situation in English or Amharic and let the assistant suggest where to start.")}
           </p>
-          <ul className="support-chips" aria-label="Support options">
+          <ul className="support-chips" aria-label={t("Support options")}>
             <li>
               <ShieldCheck size={14} aria-hidden="true" />
-              Confidential by default
+              {t("Confidential by default")}
             </li>
             <li>
               <Languages size={14} aria-hidden="true" />
-              English &amp; Amharic
+              {t("English & Amharic")}
             </li>
             <li>
               <HeartHandshake size={14} aria-hidden="true" />
-              No account needed
+              {t("No account needed")}
             </li>
           </ul>
         </div>
 
-        <aside className="support-hero-card" aria-label="Urgent help">
+        <aside className="support-hero-card" aria-label={t("Urgent help")}>
           <span className="support-hero-icon" aria-hidden="true">
             <AlertTriangle size={20} />
           </span>
-          <p className="support-hero-card-label">Need urgent help?</p>
+          <p className="support-hero-card-label">{t("Need urgent help?")}</p>
           <p>
-            If you or someone else is in immediate danger, contact local
-            emergency services first. This directory is not an emergency line.
+            {t("If you or someone else is in immediate danger, contact local emergency services first. This directory is not an emergency line.")}
           </p>
           <span className="support-hero-card-meta">
             <ShieldCheck size={12} aria-hidden="true" />
-            You stay in control of your details
+            {t("You stay in control of your details")}
           </span>
         </aside>
       </header>
@@ -299,10 +296,10 @@ export default function SupportExplorer() {
           <section className="support-card" aria-labelledby="support-categories">
             <div className="support-card-head">
               <div>
-                <p className="support-kicker">Step 1 · Choose</p>
-                <h2 id="support-categories">What kind of help do you need?</h2>
+                <p className="support-kicker">{t("Step 1 · Choose")}</p>
+                <h2 id="support-categories">{t("What kind of help do you need?")}</h2>
                 <p>
-                  Select one or more areas. The directory updates as you choose.
+                  {t("Select one or more areas. The directory updates as you choose.")}
                 </p>
               </div>
               {selected.length > 0 && (
@@ -311,7 +308,7 @@ export default function SupportExplorer() {
                   className="support-clear"
                   onClick={() => setSelected([])}
                 >
-                  Clear all
+                  {t("Clear all")}
                 </button>
               )}
             </div>
@@ -332,7 +329,7 @@ export default function SupportExplorer() {
                       <Icon size={17} />
                     </span>
                     <span className="support-cat-label">
-                      {category.displayName}
+                      {t(category.displayName)}
                     </span>
                     <span className="support-cat-check" aria-hidden="true">
                       <Check size={12} />
@@ -353,18 +350,16 @@ export default function SupportExplorer() {
                   <Sparkles size={18} />
                 </span>
                 <div>
-                  <p className="support-kicker">Optional · Support assistant</p>
+                  <p className="support-kicker">{t("Optional · Support assistant")}</p>
                   <h2 id="support-assist-title">
-                    Chat with the support assistant
+                    {t("Chat with the support assistant")}
                   </h2>
                   <p>
-                    Describe what is going on in English, Amharic (አማርኛ), or
-                    both. The assistant can suggest where to start. Manual
-                    selection always works without it.
+                    {t("Describe what is going on in English, Amharic (አማርኛ), or both. The assistant can suggest where to start. Manual selection always works without it.")}
                   </p>
                 </div>
               </div>
-              <span className="support-optional">AI chat</span>
+              <span className="support-optional">{t("AI chat")}</span>
             </div>
 
             <div className="support-chat">
@@ -373,21 +368,19 @@ export default function SupportExplorer() {
                 ref={chatThreadRef}
                 role="log"
                 aria-live="polite"
-                aria-label="Support assistant conversation"
+                aria-label={t("Support assistant conversation")}
               >
                 <div className="chat-row chat-row--assistant">
                   <span className="chat-avatar" aria-hidden="true">
                     <Sparkles size={15} />
                   </span>
                   <div className="chat-bubble chat-bubble--assistant">
-                    <span className="chat-author">Support assistant</span>
+                    <span className="chat-author">{t("Support assistant")}</span>
                     <p>
-                      Hello. Tell me what you are going through, and I will
-                      suggest support categories you can review.
+                      {t("Hello. Tell me what you are going through, and I will suggest support categories you can review.")}
                     </p>
                     <p className="chat-hint">
-                      You can skip this chat at any time and choose categories
-                      manually.
+                      {t("You can skip this chat at any time and choose categories manually.")}
                     </p>
                   </div>
                 </div>
@@ -395,14 +388,14 @@ export default function SupportExplorer() {
                 {sentMessage && (
                   <div className="chat-row chat-row--user">
                     <div className="chat-bubble chat-bubble--user">
-                      <span className="chat-author">You</span>
+                      <span className="chat-author">{t("You")}</span>
                       <p>{sentMessage}</p>
                       <button
                         type="button"
                         className="chat-edit"
                         onClick={editSentMessage}
                       >
-                        Edit message
+                        {t("Edit message")}
                       </button>
                     </div>
                   </div>
@@ -416,7 +409,7 @@ export default function SupportExplorer() {
                     <div
                       className="chat-bubble chat-bubble--assistant chat-typing"
                       role="status"
-                      aria-label="Support assistant is typing"
+                      aria-label={t("Support assistant is typing")}
                     >
                       <span className="chat-typing-dot" />
                       <span className="chat-typing-dot" />
@@ -431,7 +424,7 @@ export default function SupportExplorer() {
                       <Sparkles size={15} />
                     </span>
                     <div className="chat-bubble chat-bubble--assistant chat-bubble--result">
-                      <span className="chat-author">Support assistant</span>
+                      <span className="chat-author">{t("Support assistant")}</span>
                       <AiAnalysisResult
                         variant="chat"
                         analysis={analysis}
@@ -454,15 +447,15 @@ export default function SupportExplorer() {
                     </span>
                     <div className="chat-bubble chat-bubble--assistant">
                       <span className="chat-author">
-                        Translation (
+                        {t("Translation")} (
                         {translatedPreview.target === "amh"
-                          ? "Amharic"
-                          : "English"}
+                          ? t("Amharic")
+                          : t("English")}
                         )
                       </span>
                       <p>{translatedPreview.text}</p>
                       <p className="chat-hint">
-                        Your original message is kept in the conversation above.
+                        {t("Your original message is kept in the conversation above.")}
                       </p>
                     </div>
                   </div>
@@ -481,9 +474,7 @@ export default function SupportExplorer() {
                     onChange={(event) => setConsent(event.target.checked)}
                   />
                   <span>
-                    I agree to send this optional voice or text message for AI
-                    transcription, translation, and category suggestions. I
-                    understand this is optional.
+                    {t("I agree to send this optional voice or text message for AI transcription, translation, and category suggestions. I understand this is optional.")}
                   </span>
                 </label>
 
@@ -503,18 +494,18 @@ export default function SupportExplorer() {
                   }}
                   disabled={analyzing}
                   textareaId="support-description"
-                  label="Message the support assistant"
-                  placeholder="Message the support assistant…"
+                  label={t("Message the support assistant")}
+                  placeholder={t("Message the support assistant…")}
                   onSend={() => void analyze()}
                   sendDisabled={!consent || !description.trim() || analyzing}
                   sending={analyzing}
-                  sendLabel="Send message to the support assistant"
+                  sendLabel={t("Send message to the support assistant")}
                 />
 
                 <div className="support-chat-toolbar">
                   <div className="voice-lang-select">
                     <label htmlFor="support-response-lang">
-                      Response language
+                      {t("Response language")}
                     </label>
                     <select
                       id="support-response-lang"
@@ -526,8 +517,8 @@ export default function SupportExplorer() {
                       }
                       disabled={analyzing}
                     >
-                      <option value="eng">English (eng)</option>
-                      <option value="amh">Amharic — አማርኛ (amh)</option>
+                      <option value="eng">{t("English (eng)")}</option>
+                      <option value="amh">{t("Amharic — አማርኛ (amh)")}</option>
                     </select>
                   </div>
 
@@ -548,17 +539,15 @@ export default function SupportExplorer() {
                   >
                     <Languages size={15} aria-hidden="true" />
                     {translating
-                      ? "Translating..."
+                      ? t("Translating...")
                       : preferredLanguage === "amh"
-                        ? "Translate to English"
-                        : "Translate to Amharic"}
+                        ? t("Translate to English")
+                        : t("Translate to Amharic")}
                   </button>
                 </div>
 
                 <p className="support-chat-note">
-                  Enter sends · Shift + Enter adds a new line. Audio and text are
-                  sent only after you check consent. Suggestions are
-                  informational only and do not guarantee service availability.
+                  {t("Enter sends · Shift + Enter adds a new line. Audio and text are sent only after you check consent. Suggestions are informational only and do not guarantee service availability.")}
                 </p>
               </div>
             </div>
@@ -573,16 +562,16 @@ export default function SupportExplorer() {
           >
             <div className="support-results-head">
               <div>
-                <p className="support-kicker">Step 2 · Match</p>
+                <p className="support-kicker">{t("Step 2 · Match")}</p>
                 <h2 id="support-results-title">
                   {selected.length > 0
-                    ? "Services that may help"
-                    : "Support services"}
+                    ? t("Services that may help")
+                    : t("Support services")}
                 </h2>
                 <p>
                   {selected.length > 0
-                    ? "Matched to the categories you chose. Check details directly before relying on a listing."
-                    : "Choose one or more categories above to see matching directory entries."}
+                    ? t("Matched to the categories you chose. Check details directly before relying on a listing.")
+                    : t("Choose one or more categories above to see matching directory entries.")}
                 </p>
               </div>
               {selected.length > 0 && directoryState !== "loading" && (
@@ -597,8 +586,7 @@ export default function SupportExplorer() {
               <div className="support-alert" role="note">
                 <Info size={16} aria-hidden="true" />
                 <span>
-                  The service directory is not populated or could not be reached.
-                  Showing synthetic demonstration entries only.
+                  {t("The service directory is not populated or could not be reached. Showing synthetic demonstration entries only.")}
                 </span>
               </div>
             )}
@@ -608,24 +596,24 @@ export default function SupportExplorer() {
                 <span className="support-empty-icon" aria-hidden="true">
                   <Search size={20} />
                 </span>
-                <strong>Loading support options…</strong>
-                <p>This will only take a moment.</p>
+                <strong>{t("Loading support options…")}</strong>
+                <p>{t("This will only take a moment.")}</p>
               </div>
             ) : selected.length === 0 ? (
               <div className="support-empty">
                 <span className="support-empty-icon" aria-hidden="true">
                   <Search size={20} />
                 </span>
-                <strong>Choose a category to get started</strong>
-                <p>Matching directory entries will appear here.</p>
+                <strong>{t("Choose a category to get started")}</strong>
+                <p>{t("Matching directory entries will appear here.")}</p>
               </div>
             ) : matchingResources.length === 0 ? (
               <div className="support-empty">
                 <span className="support-empty-icon" aria-hidden="true">
                   <LifeBuoy size={20} />
                 </span>
-                <strong>No directory entries match these categories yet</strong>
-                <p>Adjust your selection or try again later.</p>
+                <strong>{t("No directory entries match these categories yet")}</strong>
+                <p>{t("Adjust your selection or try again later.")}</p>
               </div>
             ) : (
               <div className="support-results-grid">
@@ -640,10 +628,10 @@ export default function SupportExplorer() {
                       ? "is-verified"
                       : "is-pending";
                   const statusLabel = isDemo
-                    ? "Demo only"
+                    ? t("Demo only")
                     : resource.verification_status === "verified"
-                      ? "Verified"
-                      : "Needs verification";
+                      ? t("Verified")
+                      : t("Needs verification");
 
                   return (
                     <article className="support-resource" key={resource.id}>
@@ -653,7 +641,7 @@ export default function SupportExplorer() {
                         </span>
                         <div className="support-resource-heading">
                           <span className="support-resource-cat">
-                            {categoryName(resource.category)}
+                            {t(categoryName(resource.category))}
                           </span>
                           <h3>{resource.name}</h3>
                         </div>
@@ -675,28 +663,28 @@ export default function SupportExplorer() {
                         <div>
                           <dt>
                             <MapPin size={12} aria-hidden="true" />
-                            Region
+                            {t("Region")}
                           </dt>
                           <dd>{resource.region}</dd>
                         </div>
                         <div>
                           <dt>
                             <Users size={12} aria-hidden="true" />
-                            Eligibility
+                            {t("Eligibility")}
                           </dt>
                           <dd>{resource.eligibility}</dd>
                         </div>
                         <div>
                           <dt>
                             <Clock size={12} aria-hidden="true" />
-                            Hours
+                            {t("Hours")}
                           </dt>
                           <dd>{resource.operating_hours}</dd>
                         </div>
                         <div>
                           <dt>
                             <Phone size={12} aria-hidden="true" />
-                            Contact
+                            {t("Contact method")}
                           </dt>
                           <dd>{resource.contact_method}</dd>
                         </div>
@@ -704,8 +692,7 @@ export default function SupportExplorer() {
 
                       {isDemo && (
                         <p className="support-resource-note">
-                          Synthetic example; this is not a real service or
-                          contact.
+                          {t("Synthetic example; this is not a real service or contact.")}
                         </p>
                       )}
                     </article>
@@ -716,20 +703,19 @@ export default function SupportExplorer() {
 
             {directoryState === "ready" && (
               <p className="support-note support-footnote">
-                Directory information may need verification. Check details
-                directly before relying on any listing.
+                {t("Directory information may need verification. Check details directly before relying on any listing.")}
               </p>
             )}
           </section>
         </div>
 
-        <aside className="support-rail" aria-label="Your support selection">
+        <aside className="support-rail" aria-label={t("Your support selection")}>
           <section className="support-rail-card">
-            <p className="support-rail-eyebrow">Your selection</p>
+            <p className="support-rail-eyebrow">{t("Your selection")}</p>
             <p className="support-rail-count">
               <strong>{selected.length}</strong>
               <span>
-                {selected.length === 1 ? "category chosen" : "categories chosen"}
+                {t(selected.length === 1 ? "category chosen" : "categories chosen")}
               </span>
             </p>
 
@@ -741,16 +727,16 @@ export default function SupportExplorer() {
                     type="button"
                     className="support-chip"
                     onClick={() => toggleCategory(id)}
-                    aria-label={`Remove ${categoryName(id)}`}
+                    aria-label={t("Remove {category}").replace("{category}", t(categoryName(id)))}
                   >
-                    {categoryName(id)}
+                    {t(categoryName(id))}
                     <X size={12} aria-hidden="true" />
                   </button>
                 ))}
               </div>
             ) : (
               <p className="support-rail-hint">
-                Select what feels closest. You can choose more than one area.
+                {t("Select what feels closest. You can choose more than one area.")}
               </p>
             )}
 
@@ -765,7 +751,7 @@ export default function SupportExplorer() {
                 onClick={scrollToResults}
                 disabled={selected.length === 0}
               >
-                View matching services
+                {t("View matching services")}
                 <ArrowDown size={15} aria-hidden="true" />
               </button>
               {selected.length > 0 && (
@@ -774,7 +760,7 @@ export default function SupportExplorer() {
                   className="support-rail-clear"
                   onClick={() => setSelected([])}
                 >
-                  Clear selection
+                  {t("Clear selection")}
                 </button>
               )}
             </div>
@@ -785,17 +771,16 @@ export default function SupportExplorer() {
               <ShieldCheck size={17} />
             </span>
             <div>
-              <strong>Private by default</strong>
+              <strong>{t("Private by default")}</strong>
               <p>
-                No account is needed. You only share what you choose to share.
+                {t("No account is needed. You only share what you choose to share.")}
               </p>
             </div>
           </div>
 
           <p className="support-rail-danger">
             <AlertTriangle size={14} aria-hidden="true" />
-            Not an emergency line. If someone is in danger, contact local
-            emergency support.
+            {t("Not an emergency line. If someone is in danger, contact local emergency support.")}
           </p>
         </aside>
       </div>

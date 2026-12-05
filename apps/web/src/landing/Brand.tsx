@@ -1,3 +1,5 @@
+import { useLanguage } from "../LanguageContext";
+
 interface BrandProps {
   onClick?: () => void;
   tone?: "dark" | "light";
@@ -16,6 +18,7 @@ export function BrandMark() {
 }
 
 export default function Brand({ onClick, tone = "dark", className = "" }: BrandProps) {
+  const { t } = useLanguage();
   const content = (
     <>
       <BrandMark />
@@ -28,7 +31,7 @@ export default function Brand({ onClick, tone = "dark", className = "" }: BrandP
 
   if (onClick) {
     return (
-      <button type="button" className={`brand ${className}`.trim()} onClick={onClick} aria-label="Factory Voice home">
+      <button type="button" className={`brand ${className}`.trim()} onClick={onClick} aria-label={t("Factory Voice home")}>
         {content}
       </button>
     );

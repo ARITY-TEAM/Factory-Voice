@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { AlertTriangle, Languages, RotateCcw } from "lucide-react";
 import type { AiScenarioAnalysisResponse } from "@hear-me/shared";
+import { useLanguage } from "../LanguageContext";
 
 interface AiAnalysisResultProps {
   analysis: AiScenarioAnalysisResponse | null;
@@ -31,6 +32,7 @@ export default function AiAnalysisResult({
   dismissedIds,
   variant = "card",
 }: AiAnalysisResultProps) {
+  const { t } = useLanguage();
   const [showTranslation, setShowTranslation] = useState(false);
   const isChat = variant === "chat";
 
@@ -51,13 +53,13 @@ export default function AiAnalysisResult({
               onClick={onRetry}
             >
               <RotateCcw size={14} aria-hidden="true" />
-              Retry AI analysis
+              {t("Retry AI analysis")}
             </button>
           )}
           <span className="note">
             {isChat
-              ? "Your message stays in the conversation above, and manual category selection is always available."
-              : "Your text is preserved above, and manual category selection remains available."}
+              ? t("Your message stays in the conversation above, and manual category selection is always available.")
+              : t("Your text is preserved above, and manual category selection remains available.")}
           </span>
         </div>
       </div>
@@ -84,14 +86,14 @@ export default function AiAnalysisResult({
       <div className="ai-result-header">
         <div className="ai-result-badges">
           <span className="badge badge--muted">
-            Detected: {formatLanguageLabel(analysis.detectedLanguage)}
+            {t("Detected: {language}").replace("{language}", t(formatLanguageLabel(analysis.detectedLanguage)))}
           </span>
           <span className="badge badge--muted">
-            Response: {formatLanguageLabel(analysis.responseLanguage)}
+            {t("Response: {language}").replace("{language}", t(formatLanguageLabel(analysis.responseLanguage)))}
           </span>
           {analysis.fallbackUsed && (
             <span className="badge badge--priority-serious">
-              Provider unavailable — manual fallback
+              {t("Provider unavailable — manual fallback")}
             </span>
           )}
         </div>
@@ -103,7 +105,7 @@ export default function AiAnalysisResult({
             onClick={() => setShowTranslation((prev) => !prev)}
           >
             <Languages size={15} aria-hidden="true" />
-            {showTranslation ? "Hide translation" : "View translation"}
+            {t(showTranslation ? "Hide translation" : "View translation")}
           </button>
         )}
       </div>
@@ -118,7 +120,7 @@ export default function AiAnalysisResult({
               onClick={onRetry}
             >
               <RotateCcw size={14} aria-hidden="true" />
-              Retry AI analysis
+              {t("Retry AI analysis")}
             </button>
           )}
         </div>
@@ -126,7 +128,7 @@ export default function AiAnalysisResult({
 
       {showTranslation && hasSeparateTranslation && (
         <div className="ai-translation-box">
-          <strong>Translated reference</strong>
+          <strong>{t("Translated reference")}</strong>
           <p>{analysis.translatedText}</p>
         </div>
       )}
@@ -142,10 +144,10 @@ export default function AiAnalysisResult({
             <AlertTriangle size={16} aria-hidden="true" />
             <strong>
               {analysis.riskLevel === "urgent"
-                ? "Immediate safety note"
+                ? t("Immediate safety note")
                 : analysis.riskLevel === "high"
-                  ? "Safety reminder"
-                  : "Important notice"}
+                  ? t("Safety reminder")
+                  : t("Important notice")}
             </strong>
           </div>
           <p>{analysis.safetyGuidance}</p>
@@ -154,27 +156,27 @@ export default function AiAnalysisResult({
 
       {analysis.situationSummary && (
         <div className="ai-summary-block">
-          <h3>Situation summary</h3>
+          <h3>{t("Situation summary")}</h3>
           <p>{analysis.situationSummary}</p>
         </div>
       )}
 
       {analysis.response && (
         <div className="ai-response-block">
-          <h3>Guidance</h3>
+          <h3>{t("Guidance")}</h3>
           <p>{analysis.response}</p>
         </div>
       )}
 
       {analysis.requiresClarification && analysis.clarificationQuestion && (
         <div className="ai-clarification-box">
-          <strong>Helpful clarification (optional)</strong>
+          <strong>{t("Helpful clarification (optional)")}</strong>
           <p>{analysis.clarificationQuestion}</p>
         </div>
       )}
 
       {analysis.identifiedNeeds.length > 0 && (
-        <div className="ai-needs-chips" aria-label="Identified needs">
+        <div className="ai-needs-chips" aria-label={t("Identified needs")}>
           {analysis.identifiedNeeds.map((need) => (
             <span className="badge" key={need}>
               {need}
@@ -185,10 +187,9 @@ export default function AiAnalysisResult({
 
       {visibleSuggestions.length > 0 && (
         <div className="suggestion-list">
-          <h3>Suggested categories to review</h3>
+          <h3>{t("Suggested categories to review")}</h3>
           <p>
-            Suggestions are AI-generated and unconfirmed. Nothing is selected until
-            you choose Accept, and service availability is not guaranteed.
+            {t("Suggestions are AI-generated and unconfirmed. Nothing is selected until you choose Accept, and service availability is not guaranteed.")}
           </p>
           {visibleSuggestions.map((item) => {
             const isAccepted = acceptedIds.includes(item.categoryId);
@@ -196,13 +197,13 @@ export default function AiAnalysisResult({
               <div className="suggestion-row" key={item.categoryId}>
                 <div className="suggestion-info">
                   <div className="suggestion-title-line">
-                    <strong>{item.categoryName}</strong>
+                    <strong>{t(item.categoryName)}</strong>
                     {item.isPrimary && (
-                      <span className="badge">Primary suggestion</span>
+                      <span className="badge">{t("Primary suggestion")}</span>
                     )}
                     {typeof item.confidence === "number" && (
                       <span className="badge badge--muted">
-                        Confidence {Math.round(item.confidence * 100)}%
+                        {t("Confidence {percent}%").replace("{percent}", String(Math.round(item.confidence * 100)))}
                       </span>
                     )}
                   </div>
@@ -215,7 +216,7 @@ export default function AiAnalysisResult({
                     onClick={() => onAcceptCategory(item.categoryId)}
                     disabled={isAccepted}
                   >
-                    {isAccepted ? "Accepted" : "Accept"}
+                    {t(isAccepted ? "Accepted" : "Accept")}
                   </button>
                   {!isAccepted && (
                     <button
@@ -223,7 +224,7 @@ export default function AiAnalysisResult({
                       className="button button--small button--outline"
                       onClick={() => onDismissCategory(item.categoryId)}
                     >
-                      Dismiss
+                      {t("Dismiss")}
                     </button>
                   )}
                 </div>

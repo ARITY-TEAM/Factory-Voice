@@ -1,6 +1,7 @@
 import { ArrowUpRight, LifeBuoy, LockKeyhole, ShieldCheck } from "lucide-react";
 
 import Reveal from "./Reveal";
+import { useLanguage } from "../LanguageContext";
 
 interface MissionProps {
   onLearnMore: () => void;
@@ -13,6 +14,7 @@ const points = [
 ];
 
 export default function Mission({ onLearnMore }: MissionProps) {
+  const { t } = useLanguage();
   return (
     <section className="mission" id="mission">
       <div className="mission-backdrop">
@@ -25,24 +27,23 @@ export default function Mission({ onLearnMore }: MissionProps) {
 
       <div className="site-container mission-grid">
         <Reveal className="mission-copy" delay={100}>
-          <span className="eyebrow">Our Mission</span>
-          <h2>Together for Dignity at Work</h2>
+          <span className="eyebrow">{t("Our Mission")}</span>
+          <h2>{t("Together for Dignity at Work")}</h2>
           <p className="mission-description">
-            Factory Voice works to protect workers' dignity and well-being by providing a safer, more accessible way to
-            report workplace concerns and receive support.
+            {t("Factory Voice works to protect workers' dignity and well-being by providing a safer, more accessible way to report workplace concerns and receive support.")}
           </p>
 
           <ul className="mission-list">
             {points.map(({ icon: Icon, text }) => (
               <li key={text}>
                 <span className="mission-check" aria-hidden="true"><Icon /></span>
-                {text}
+                {t(text)}
               </li>
             ))}
           </ul>
 
           <button type="button" className="btn btn--outline" onClick={onLearnMore}>
-            Learn More
+            {t("Learn More")}
             <ArrowUpRight aria-hidden="true" />
           </button>
         </Reveal>

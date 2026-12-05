@@ -17,6 +17,17 @@ html {
   overflow-x: clip;
 }
 
+html:lang(am) {
+  font-family: "Noto Sans Ethiopic", "Abyssinica SIL", system-ui, sans-serif;
+}
+
+html:lang(am) h1,
+html:lang(am) h2,
+html:lang(am) h3,
+html:lang(am) h4 {
+  font-family: "Noto Sans Ethiopic", "Abyssinica SIL", sans-serif;
+}
+
 body {
   overflow-x: clip;
 }
@@ -363,6 +374,62 @@ body {
   justify-content: flex-end;
   gap: 12px;
   margin-right: -12px;
+}
+
+.site-language-control {
+  position: relative;
+  width: 38px;
+  height: 38px;
+  flex: 0 0 38px;
+}
+
+.site-language-select {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 38px;
+  height: 38px;
+  min-height: 38px;
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  border-radius: 50%;
+  appearance: none;
+  background: linear-gradient(155deg, #8b67e8 0%, #6236c9 55%, #351879 100%);
+  box-shadow: 0 4px 12px rgba(53, 24, 121, 0.28);
+  color: transparent;
+  padding: 0;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 800;
+  line-height: 1;
+  cursor: pointer;
+  transition: filter 0.2s ease, box-shadow 0.2s ease;
+}
+
+.site-language-initial {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  font-size: 15px;
+  font-weight: 800;
+  pointer-events: none;
+}
+
+.site-language-select:hover {
+  filter: brightness(1.1);
+  box-shadow: 0 6px 16px rgba(53, 24, 121, 0.36);
+}
+
+.site-language-select:focus-visible {
+  outline: 3px solid rgba(98, 54, 201, 0.4);
+  outline-offset: 3px;
+}
+
+.site-language-select option {
+  color: #201a35;
+  background: #fff;
 }
 
 .site-header-shortcut {

@@ -7,6 +7,7 @@ import { API_BASE_URL } from "./config";
 import LandingPage from "./landing/LandingPage";
 import SiteFooter from "./landing/SiteFooter";
 import SiteHeader, { type NavKey } from "./landing/SiteHeader";
+import { useLanguage } from "./LanguageContext";
 
 type View = "home" | "about" | "report" | "track" | "support" | "contact" | "how" | "faqs";
 
@@ -40,6 +41,7 @@ function scrollToSection(id: string) {
 }
 
 function App() {
+  const { t } = useLanguage();
   const [view, setView] = useState<View>(readViewFromHash);
   const [trackCode, setTrackCode] = useState("");
   const [apiStatus, setApiStatus] = useState("Checking service");
@@ -178,7 +180,7 @@ function App() {
   return (
     <>
       <a className="skip-link" href="#main-content">
-        Skip to content
+        {t("Skip to content")}
       </a>
 
       <SiteHeader
@@ -207,64 +209,56 @@ function App() {
         {view === "about" && (
           <section className="fv-page fv-page--about">
             <div className="fv-page-inner fv-page-inner--about">
-              <p className="fv-eyebrow">About Factory Voice</p>
-              <h1>Speak up safely, on your terms.</h1>
+              <p className="fv-eyebrow">{t("About Factory Voice")}</p>
+              <h1>{t("Speak up safely, on your terms.")}</h1>
               <p className="fv-page-lede">
-                Factory Voice (HEAR ME) is a reporting and case-follow-up platform concept for workplace concerns. It
-                helps workers report without an account and follow up privately with a case reference and PIN.
+                {t("Factory Voice (HEAR ME) is a reporting and case-follow-up platform concept for workplace concerns. It helps workers report without an account and follow up privately with a case reference and PIN.")}
               </p>
 
               <div className="fv-about-grid">
                 <article className="fv-about-card">
                   <span className="fv-about-number">01</span>
-                  <h2>Choose how to report</h2>
+                  <h2>{t("Choose how to report")}</h2>
                   <p>
-                    Share a concern through the web form, or explore the USSD and voicemail reporting experiences.
-                    You can choose a concern category, say whether anyone is in immediate danger, and add an optional
-                    description.
+                    {t("Share a concern through the web form, or explore the USSD and voicemail reporting experiences. You can choose a concern category, say whether anyone is in immediate danger, and add an optional description.")}
                   </p>
                 </article>
                 <article className="fv-about-card">
                   <span className="fv-about-number">02</span>
-                  <h2>Decide what to share</h2>
+                  <h2>{t("Decide what to share")}</h2>
                   <p>
-                    You can submit anonymously without an account or phone number, or request confidential follow-up
-                    using a contact method you consider safe. Share only information you feel comfortable providing.
+                    {t("You can submit anonymously without an account or phone number, or request confidential follow-up using a contact method you consider safe. Share only information you feel comfortable providing.")}
                   </p>
                 </article>
                 <article className="fv-about-card">
                   <span className="fv-about-number">03</span>
-                  <h2>Follow up with your case details</h2>
+                  <h2>{t("Follow up with your case details")}</h2>
                   <p>
-                    After a report is submitted, save the case code and PIN. Use both on the Track a Case page to check
-                    its status without creating an account. Keep your PIN private.
+                    {t("After a report is submitted, save the case code and PIN. Use both on the Track a Case page to check its status without creating an account. Keep your PIN private.")}
                   </p>
                 </article>
                 <article className="fv-about-card">
                   <span className="fv-about-number">04</span>
-                  <h2>Explore support options</h2>
+                  <h2>{t("Explore support options")}</h2>
                   <p>
-                    Browse the support directory by need. Optional voice or text assistance can suggest categories in
-                    English or Amharic, while manual browsing remains available.
+                    {t("Browse the support directory by need. Optional voice or text assistance can suggest categories in English or Amharic, while manual browsing remains available.")}
                   </p>
                 </article>
               </div>
 
               <aside className="fv-about-notice">
-                <h2>A prototype, not an emergency service</h2>
+                <h2>{t("A prototype, not an emergency service")}</h2>
                 <p>
-                  Factory Voice is a prototype. The support directory may contain example entries that need
-                  verification, and live USSD access requires a configured provider. If someone is in immediate
-                  danger, contact local emergency services.
+                  {t("Factory Voice is a prototype. The support directory may contain example entries that need verification, and live USSD access requires a configured provider. If someone is in immediate danger, contact local emergency services.")}
                 </p>
               </aside>
 
               <div className="fv-page-actions">
                 <button type="button" className="fv-btn fv-btn-primary" onClick={() => navigate("report")}>
-                  Report a Case
+                  {t("Report a Case")}
                 </button>
                 <button type="button" className="fv-btn fv-btn-outline" onClick={goHomeTop}>
-                  Back to Home
+                  {t("Back to Home")}
                 </button>
               </div>
             </div>
@@ -274,17 +268,17 @@ function App() {
         {view === "how" && (
           <section className="fv-page">
             <div className="fv-page-inner">
-              <p className="fv-eyebrow">How It Works</p>
-              <h1>A simple process, real support.</h1>
+              <p className="fv-eyebrow">{t("How It Works")}</p>
+              <h1>{t("A simple process, real support.")}</h1>
               <p className="fv-page-lede">
-                From reporting to resolution, Factory Voice guides you every step with privacy in mind.
+                {t("From reporting to resolution, Factory Voice guides you every step with privacy in mind.")}
               </p>
               <div className="fv-page-actions">
                 <button type="button" className="fv-btn fv-btn-primary" onClick={() => navigate("report")}>
-                  Report a Case
+                  {t("Report a Case")}
                 </button>
                 <button type="button" className="fv-btn fv-btn-outline" onClick={goHomeTop}>
-                  Back to Home
+                  {t("Back to Home")}
                 </button>
               </div>
             </div>
@@ -294,18 +288,17 @@ function App() {
         {view === "faqs" && (
           <section className="fv-page">
             <div className="fv-page-inner">
-              <p className="fv-eyebrow">FAQs</p>
-              <h1>Frequently asked questions</h1>
+              <p className="fv-eyebrow">{t("FAQs")}</p>
+              <h1>{t("Frequently asked questions")}</h1>
               <p className="fv-page-lede">
-                Common questions about confidentiality, tracking, and support. Visit the home page for a fuller FAQ
-                section.
+                {t("Common questions about confidentiality, tracking, and support. Visit the home page for a fuller FAQ section.")}
               </p>
               <div className="fv-page-actions">
                 <button type="button" className="fv-btn fv-btn-primary" onClick={() => navigate("report")}>
-                  Report a Case
+                  {t("Report a Case")}
                 </button>
                 <button type="button" className="fv-btn fv-btn-outline" onClick={() => goHomeSection("faqs")}>
-                  Read FAQs
+                  {t("Read FAQs")}
                 </button>
               </div>
             </div>
@@ -330,18 +323,17 @@ function App() {
         {view === "contact" && (
           <section className="fv-page">
             <div className="fv-page-inner">
-              <p className="fv-eyebrow">Contact</p>
-              <h1>Choose the support you need.</h1>
+              <p className="fv-eyebrow">{t("Contact")}</p>
+              <h1>{t("Choose the support you need.")}</h1>
               <p className="fv-page-lede">
-                This prototype does not include a public inbox. Use Report a Case, Track your case, or explore support
-                options.
+                {t("This prototype does not include a public inbox. Use Report a Case, Track your case, or explore support options.")}
               </p>
               <div className="fv-page-actions">
                 <button type="button" className="fv-btn fv-btn-primary" onClick={() => navigate("report")}>
-                  Report a Case
+                  {t("Report a Case")}
                 </button>
                 <button type="button" className="fv-btn fv-btn-outline" onClick={() => navigate("support")}>
-                  Find Support
+                  {t("Find Support")}
                 </button>
               </div>
             </div>
@@ -372,7 +364,7 @@ function App() {
         }}
       >
         <span className="support-fab-icon" aria-hidden="true">?</span>
-        <span className="support-fab-label">Support</span>
+        <span className="support-fab-label">{t("Support")}</span>
       </button>
     </>
   );
