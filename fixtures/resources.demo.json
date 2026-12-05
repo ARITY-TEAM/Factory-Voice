@@ -1,0 +1,36 @@
+[
+  {
+    "model": "resources.resource",
+    "pk": 1,
+    "fields": {
+      "name": "Synthetic Psychosocial Example",
+      "category": "psychosocial_support",
+      "region": "Demo region",
+      "service_coverage": "Example coverage area",
+      "contact_method": "Demo only - no real contact",
+      "eligibility": "Synthetic demo entry",
+      "operating_hours": "Not verified",
+      "verification_status": "demo_only",
+      "last_verified": null,
+      "source": "",
+      "is_active": true
+    }
+  },
+  {
+    "model": "resources.resource",
+    "pk": 2,
+    "fields": {
+      "name": "Synthetic Medical Example",
+      "category": "medical_care",
+      "region": "Demo region",
+      "service_coverage": "Example coverage area",
+      "contact_method": "Demo only - no real contact",
+      "eligibility": "Synthetic demo entry",
+      "operating_hours": "Not verified",
+      "verification_status": "demo_only",
+      "last_verified": null,
+      "source": "",
+      "is_active": true
+    }
+  }
+]
